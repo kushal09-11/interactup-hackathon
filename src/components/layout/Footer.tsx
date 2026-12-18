@@ -1,12 +1,7 @@
-import { lazy } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageCircle, ArrowUpRight } from 'lucide-react';
 import { LinkedInIcon, InstagramIcon } from '../ui/BrandIcons';
 import { EXTERNAL_LINKS } from '../../data/home';
-import { MoltenFooterShell } from '../motion/MoltenInk';
-import { Safe3DContainer } from '../three/Safe3DCanvas';
-
-const FooterPrism3D = lazy(() => import('../three/FooterPrism3D'));
 
 export function Footer() {
   return (
@@ -129,6 +124,6 @@ export function Footer() {
         <span>Speaking &bull; Debate &bull; Live Projects &bull; Global Meets</span>
         <span>Molten Ink 3D Edition</span>
       </div>
-    </MoltenFooterShell>
+    </footer>
   );
 }

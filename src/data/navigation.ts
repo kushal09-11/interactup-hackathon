@@ -3,6 +3,7 @@ export interface NavItem {
   to: string;
   description: string;
   category: 'Explore' | 'Skill Studio' | 'Community' | 'Partnerships';
+  module?: string;
   keywords?: string[];
 }
 
@@ -53,12 +54,12 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     title: 'Community',
     items: [
-      { label: 'Events & Showcases', to: '/events', module: 'M4' as const, description: 'Live competitions, countdowns & .ics calendar exports', category: 'Community Hub' as const },
-      { label: 'Event Gallery', to: '/gallery', module: 'M4' as const, description: 'Filterable Talks, Battles, Videos & Workshops lightbox', category: 'Community Hub' as const },
-      { label: 'Announcements', to: '/announcements', module: 'M4' as const, description: 'Batch slots, audit calls & city chapter meetups', category: 'Community Hub' as const },
-      { label: 'Core Committee', to: '/committee', module: 'M4' as const, description: 'Tenure rosters & leadership team across India', category: 'Community Hub' as const },
-      { label: 'Startup Launchpad', to: '/startup', module: 'M4' as const, description: 'Co-founder board & Blueprint Syndicate pitch submissions', category: 'Community Hub' as const },
-      { label: 'Mind Nutrients Hub', to: '/mind-nutrients', module: 'M4' as const, description: 'Invite-only 6-topic AI, valuation & strategy sprints', category: 'Community Hub' as const },
+      { label: 'Events & Showcases', to: '/events', module: 'M4' as const, description: 'Live competitions, countdowns & .ics calendar exports', category: 'Community' },
+      { label: 'Event Gallery', to: '/gallery', module: 'M4' as const, description: 'Filterable Talks, Battles, Videos & Workshops lightbox', category: 'Community' },
+      { label: 'Announcements', to: '/announcements', module: 'M4' as const, description: 'Batch slots, audit calls & city chapter meetups', category: 'Community' },
+      { label: 'Core Committee', to: '/committee', module: 'M4' as const, description: 'Tenure rosters & leadership team across India', category: 'Community' },
+      { label: 'Startup Launchpad', to: '/startup', module: 'M4' as const, description: 'Co-founder board & Blueprint Syndicate pitch submissions', category: 'Community' },
+      { label: 'Mind Nutrients Hub', to: '/mind-nutrients', module: 'M4' as const, description: 'Invite-only 6-topic AI, valuation & strategy sprints', category: 'Community' },
     ],
   },
 ];

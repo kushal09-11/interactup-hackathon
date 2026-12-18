@@ -37,7 +37,6 @@ import { FaqSection } from '../components/sections/FaqSection';
 import { AnimatedCounter } from '../components/sections/AnimatedCounter';
 import {
   MOLTEN_TILES,
-  MoltenHero,
   MoltenManifesto,
   MoltenShowreel,
   MoltenWorksGrid,
@@ -45,7 +44,6 @@ import {
 } from '../components/motion/MoltenInk';
 
 const HeroGlobe3D = lazy(() => import('../components/three/HeroGlobe3D'));
-const HeroMic3D = lazy(() => import('../components/three/HeroMic3D'));
 
 function GlobeFallback() {
   return (
@@ -160,7 +158,7 @@ export function HomePage() {
   const [lpIdx, setLpIdx] = useState(0);
 
   const featuredEvents = useMemo(
-    () => COMMUNITY_EVENTS.filter((e) => e.status !== 'Completed'),
+    () => COMMUNITY_EVENTS,
     []
   );
 
@@ -556,18 +554,7 @@ export function HomePage() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          <Link to="/speak-booth">
-            <Chip active>For Students &bull; Free Clubs &amp; Debates</Chip>
-          </Link>
-          <Link to="/colleges">
-            <Chip>For Colleges &bull; Campus Chapters</Chip>
-          </Link>
-          <Link to="/live-projects">
-            <Chip>Live Projects &bull; Pan-India</Chip>
-          </Link>
-        </div>
-      </MoltenHero>
+      </section>
 
       {/* 2. SCROLL-DRIVEN EXPANDING SHOWREEL PANEL (LIVE 3D GLOBE) */}
       <MoltenShowreel>

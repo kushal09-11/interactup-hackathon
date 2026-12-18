@@ -140,7 +140,7 @@ export function AdminConsolePage() {
               >
                 <div>
                   <p className="text-sm font-extrabold text-[var(--text-primary)]">{p.name}</p>
-                  <p className="text-xs text-[var(--text-muted)] line-clamp-1">{p.pitch}</p>
+                  <p className="text-xs text-[var(--text-muted)] line-clamp-1">{'pitch' in p ? p.pitch : 'tagline' in p ? p.tagline : ''}</p>
                 </div>
                 <Badge tone="emerald">{p.stage}</Badge>
               </div>

@@ -30,11 +30,15 @@ export interface AnnouncementItem {
   id: string;
   title: string;
   category: 'Batch Slot' | 'City Meetup' | 'Live Project' | 'Update';
-  priority: 'high' | 'normal';
+  priority?: 'high' | 'normal';
   date: string;
   body: string;
   ctaLabel?: string;
   ctaTo?: string;
+  pinned?: boolean;
+  actionLabel?: string;
+  actionUrl?: string;
+  accent?: string;
 }
 
 export interface CommitteeMember {
@@ -439,4 +443,37 @@ export const SAMPLE_LEADERBOARD: LeaderboardEntry[] = [
   { id: 'lb-3', name: 'Ishita Nair (Sample)', campus: 'Pune', streakRank: 'Silver 1', points: 1040, sessions: 13 },
   { id: 'lb-4', name: 'Rohan Verma (Sample)', campus: 'Bengaluru', streakRank: 'Silver 2', points: 890, sessions: 11 },
   { id: 'lb-5', name: 'Kabir Malhotra (Sample)', campus: 'Kolkata', streakRank: 'Bronze 1', points: 720, sessions: 9 },
+];
+
+// Compatibility exports for the local preview consoles introduced by the
+// Motion3D work. The main community pages use the canonical names above.
+export const COMMUNITY_EVENTS = [
+  { id: 'evt-weekend', title: 'Weekend Fluency Micro-Batch', category: 'Speaking Jam', mode: 'Online', date: 'Dec 26, 2026', spots: '18 spots left', tile: '#3fe0c5', icon: '🎙️', status: 'Upcoming' },
+  { id: 'evt-turncoat', title: 'Turncoat Debate Arena', category: 'Competition', mode: 'Online', date: 'Dec 27, 2026', spots: '24 spots left', tile: '#c9a7ff', icon: '⚔️', status: 'Upcoming' },
+  { id: 'evt-blueprint', title: 'Blueprint Syndicate Demo Night', category: 'Startup', mode: 'Hybrid', date: 'Jan 3, 2027', spots: '12 spots left', tile: '#f6d400', icon: '🚀', status: 'Upcoming' },
+];
+export type StartupListing = {
+  id: string;
+  name: string;
+  domain: string;
+  founder: string;
+  stage: StartupPitch['stage'];
+  pitch?: string;
+  seeking?: string;
+  tile?: string;
+};
+
+export const LEADERBOARD_ENTRIES = SAMPLE_LEADERBOARD.map((entry, index) => ({
+  rank: index + 1,
+  name: entry.name,
+  campus: entry.campus,
+  tier: entry.streakRank,
+  xp: entry.points,
+  streak: entry.sessions,
+}));
+
+export const CAREER_VAULT_RESOURCES = [
+  { id: 'cv-1', title: 'Impromptu Speaking Starter Kit', category: 'Speaking', readTime: '8 min' },
+  { id: 'cv-2', title: 'Build a proof-of-work portfolio', category: 'Career', readTime: '12 min' },
+  { id: 'cv-3', title: 'Run better peer feedback loops', category: 'Leadership', readTime: '6 min' },
 ];
