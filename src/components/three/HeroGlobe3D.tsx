@@ -147,12 +147,12 @@ function GlobeCore({ accentColor }: { accentColor: string }) {
 
 export default function HeroGlobe3D({ accentColor = '#22d3ee' }: { accentColor?: string }) {
   return (
-    <div className="w-full h-full min-h-[340px] sm:min-h-[420px] relative select-none">
-      <Canvas camera={{ position: [0, 0.2, 5.4], fov: 44 }} dpr={[1, 1.75]}>
-        <ambientLight intensity={0.7} />
-        <pointLight position={[6, 6, 6]} intensity={2.2} color="#22d3ee" />
-        <pointLight position={[-6, -4, -5]} intensity={1.8} color="#8b5cf6" />
-        <Float speed={1.5} rotationIntensity={0.18} floatIntensity={0.35}>
+    <div className="w-full h-[320px] sm:h-[360px] relative select-none">
+      <Canvas camera={{ position: [0, 0.15, 4.75], fov: 42 }} dpr={[1, 1.5]}>
+        <ambientLight intensity={0.75} />
+        <pointLight position={[6, 6, 6]} intensity={2.4} color="#22d3ee" />
+        <pointLight position={[-6, -4, -5]} intensity={1.9} color="#8b5cf6" />
+        <Float speed={1.4} rotationIntensity={0.14} floatIntensity={0.25}>
           <GlobeCore accentColor={accentColor} />
         </Float>
         <OrbitControls enableZoom={false} enablePan={false} autoRotate={false} rotateSpeed={0.65} />

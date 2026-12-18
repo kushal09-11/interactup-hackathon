@@ -9,12 +9,17 @@ export function VerifyCertificatePage() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
   const [lookupId, setLookupId] = useState(id);
+  const [prevParamId, setPrevParamId] = useState(id);
   const [qrUrl, setQrUrl] = useState('');
+
+  if (id !== prevParamId) {
+    setPrevParamId(id);
+    setLookupId(id);
+  }
 
   const cert = findCertificateById(id);
 
   useEffect(() => {
-    setLookupId(id);
     if (!id) return;
     QRCode.toDataURL(`${window.location.origin}/verify/${id}`, { width: 160, margin: 1 })
       .then(setQrUrl)

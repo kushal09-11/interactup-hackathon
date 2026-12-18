@@ -5,7 +5,7 @@ export function FaqPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
       <div className="text-center max-w-3xl mx-auto space-y-4">
-        <Badge tone="violet">Module 1 • Public Speaking Guide</Badge>
+        <Badge tone="violet">Public Speaking Guide</Badge>
         <h1 className="text-3xl sm:text-5xl font-black text-[var(--text-primary)]">
           Public Speaking Guide &amp; FAQ
         </h1>

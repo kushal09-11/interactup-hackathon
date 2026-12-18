@@ -16,7 +16,7 @@ export function LiveProjectsPage() {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="space-y-3 max-w-3xl">
           <div className="flex flex-wrap gap-2">
-            <Badge tone="emerald">Live Projects &amp; Real-World Execution • Module 3</Badge>
+            <Badge tone="emerald">Live Projects &amp; Real-World Execution</Badge>
             <Badge tone="cyan">🇮🇳 Pan-India Reach (45+ Cities)</Badge>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-[var(--text-primary)]">

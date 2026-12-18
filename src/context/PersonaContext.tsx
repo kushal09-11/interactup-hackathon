@@ -8,9 +8,28 @@ interface PersonaContextValue {
 }
 
 const PersonaContext = createContext<PersonaContextValue | undefined>(undefined);
+const STORAGE_KEY = 'interactup_selected_persona';
 
 export function PersonaProvider({ children }: { children: React.ReactNode }) {
-  const [personaId, setPersonaId] = useState<PersonaId>('student');
+  const [personaId, setPersonaIdState] = useState<PersonaId>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY) as PersonaId | null;
+      if (saved && PERSONAS.some((p) => p.id === saved)) return saved;
+    } catch {
+      // Ignore
+    }
+    return 'student';
+  });
+
+  const setPersonaId = (id: PersonaId) => {
+    setPersonaIdState(id);
+    try {
+      localStorage.setItem(STORAGE_KEY, id);
+    } catch {
+      // Ignore
+    }
+  };
+
   const persona = PERSONAS.find((p) => p.id === personaId) || PERSONAS[0];
 
   return (

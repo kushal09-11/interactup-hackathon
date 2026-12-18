@@ -1,5 +1,4 @@
 import { Download, Award, Globe2, CheckCircle2, ArrowRight } from 'lucide-react';
-import { jsPDF } from 'jspdf';
 import { IMPACT_METRICS, IMPACT_PILLARS } from '../data/partnerships';
 import { Badge, Button, Card, Tilt3DCard } from '../components/ui';
 import { useToast } from '../context/ToastContext';
@@ -7,7 +6,8 @@ import { useToast } from '../context/ToastContext';
 export function ImpactPage() {
   const { showToast } = useToast();
 
-  const downloadMediaKit = () => {
+  const downloadMediaKit = async () => {
+    const { jsPDF } = await import('jspdf');
     const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
     doc.setFillColor(15, 23, 42);
     doc.rect(0, 0, 210, 48, 'F');
@@ -57,7 +57,7 @@ export function ImpactPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="space-y-3 max-w-3xl">
-          <Badge tone="amber">Institutional Impact &amp; Brand Report • Module 3</Badge>
+          <Badge tone="amber">Institutional Impact &amp; Brand Report</Badge>
           <h1 className="text-3xl sm:text-5xl font-black text-[var(--text-primary)]">
             INTERACTUP NATIONAL IMPACT &amp; BRAND LEGACY
           </h1>

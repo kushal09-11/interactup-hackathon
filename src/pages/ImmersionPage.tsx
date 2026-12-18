@@ -53,6 +53,22 @@ export function ImmersionPage() {
 
   const handleProposalSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    try {
+      const existing = JSON.parse(localStorage.getItem('interactup_inquiries_v1') || '[]') as unknown[];
+      const record = {
+        id: `IMM-${Date.now().toString().slice(-6)}`,
+        type: 'University Immersion (New Delhi)',
+        organisation: univName.trim(),
+        contactName: coordName.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        cohortSize: `${students} students × ${days} days`,
+        createdAt: new Date().toISOString(),
+      };
+      localStorage.setItem('interactup_inquiries_v1', JSON.stringify([record, ...existing].slice(0, 20)));
+    } catch {
+      // Ignore storage error
+    }
     setProposalSent(true);
   };
 
@@ -551,6 +567,9 @@ export function ImmersionPage() {
                 placeholder="e.g., September 2026"
               />
             </div>
+            <p className="text-[11px] text-[var(--text-muted)]">
+              Privacy note: Details are saved locally in your browser preview and pre-filled into WhatsApp—nothing is sent externally until you confirm in WhatsApp.
+            </p>
             <div className="flex justify-end gap-2 pt-2">
               <Button variant="ghost" onClick={() => setModalOpen(false)}>Cancel</Button>
               <Button type="submit">Continue to WhatsApp</Button>

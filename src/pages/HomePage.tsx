@@ -65,7 +65,7 @@ export function HomePage() {
       <section key="tools" className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <Badge tone="cyan">Interactive Skill Tools Studio • Module 2</Badge>
+            <Badge tone="cyan">Interactive Skill Studio</Badge>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] mt-2">
               DON&apos;T JUST WATCH. TRY THE STUDIO!
             </h2>
@@ -297,11 +297,11 @@ export function HomePage() {
 
           <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-black leading-[1.08] tracking-tight text-[var(--text-primary)]">
             YOU DON&apos;T HAVE TO BE GREAT TO{' '}
-            <span className="bg-gradient-to-r from-violet-400 via-cyan-400 to-emerald-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-violet-700 via-purple-600 to-cyan-700 dark:from-violet-400 dark:via-cyan-400 dark:to-emerald-400 bg-clip-text text-transparent">
               START
             </span>
             , BUT YOU HAVE TO START TO BE{' '}
-            <span className="bg-gradient-to-r from-cyan-400 to-amber-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cyan-700 via-teal-600 to-amber-600 dark:from-cyan-400 dark:to-amber-300 bg-clip-text text-transparent">
               GREAT
             </span>
             .

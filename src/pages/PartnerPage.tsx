@@ -99,7 +99,7 @@ export function PartnerPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
       <div className="text-center space-y-3">
-        <Badge tone="cyan">Partnership Wizard • Module 3</Badge>
+        <Badge tone="cyan">Partnership Wizard</Badge>
         <h1 className="text-3xl sm:text-5xl font-black text-[var(--text-primary)]">
           PARTNER WITH INTERACTUP
         </h1>
@@ -162,8 +162,9 @@ export function PartnerPage() {
               <button
                 key={s.n}
                 type="button"
-                onClick={() => setStep(s.n as 1 | 2 | 3 | 4)}
-                className={`py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all cursor-pointer ${
+                disabled={s.n > step + 1}
+                onClick={() => { if (s.n <= step + 1) setStep(s.n as 1 | 2 | 3 | 4); }}
+                className={`py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold border transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${
                   step === s.n
                     ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white border-transparent'
                     : step > s.n
@@ -310,7 +311,10 @@ export function PartnerPage() {
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Share department focus, target cities, or custom workshop goals..."
               />
-              {error && <p className="text-xs font-semibold text-rose-400">{error}</p>}
+              <p className="text-[11px] text-[var(--text-muted)]">
+                Privacy note: Submitting saves this brief locally in your browser and prepares a pre-filled WhatsApp message—nothing is sent until you tap Send on WhatsApp.
+              </p>
+              {error && <p className="text-xs font-semibold text-rose-500">{error}</p>}
               <div className="flex justify-between pt-2">
                 <Button variant="ghost" onClick={() => setStep(3)}>← Back</Button>
                 <Button type="submit" size="lg">

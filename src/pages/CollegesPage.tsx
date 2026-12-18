@@ -28,7 +28,7 @@ export function CollegesPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 space-y-4">
             <Badge tone="violet">
-              <Building2 className="w-3.5 h-3.5" /> College &amp; University Partnerships • Module 3
+              <Building2 className="w-3.5 h-3.5" /> College &amp; University Partnerships
             </Badge>
             <h1 className="text-3xl sm:text-5xl font-black text-[var(--text-primary)] leading-tight">
               Launch an Official InteractUp College Chapter on Your Campus

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Search, ArrowRight, Sparkles, Command, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { INITIATIVES } from '../../data/initiatives';
-import { MEMBER1_NAV_GROUPS, MEMBER2_STUB_ROUTES } from '../../data/navigation';
+import { NAV_GROUPS, PORTAL_NAV_ITEMS } from '../../data/navigation';
 
 interface SearchEntry {
   id: string;
@@ -11,7 +11,6 @@ interface SearchEntry {
   subtitle: string;
   group: string;
   to: string;
-  external?: boolean;
 }
 
 export function CommandPalette({
@@ -25,27 +24,35 @@ export function CommandPalette({
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!open) {
-      setQuery('');
-      return;
-    }
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        setQuery('');
+        onClose();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
 
   const entries = useMemo<SearchEntry[]>(() => {
-    const pages = MEMBER1_NAV_GROUPS.flatMap((g) =>
+    const pages = NAV_GROUPS.flatMap((g) =>
       g.items.map((item) => ({
         id: `page-${item.to}`,
         title: item.label,
         subtitle: item.description,
-        group: `${g.title} (${item.module})`,
+        group: g.title,
         to: item.to,
       }))
     );
+
+    const portal = PORTAL_NAV_ITEMS.map((item) => ({
+      id: `portal-${item.to}`,
+      title: item.label,
+      subtitle: item.description,
+      group: 'Workspace',
+      to: item.to,
+    }));
 
     const initiatives = INITIATIVES.map((init) => ({
       id: `init-${init.id}`,
@@ -55,15 +62,7 @@ export function CommandPalette({
       to: `/initiatives?focus=${init.id}`,
     }));
 
-    const member2 = MEMBER2_STUB_ROUTES.map((item) => ({
-      id: `m2-${item.to}`,
-      title: item.label,
-      subtitle: item.description,
-      group: `Teammate Scope (${item.module})`,
-      to: item.to,
-    }));
-
-    return [...pages, ...initiatives, ...member2];
+    return [...pages, ...portal, ...initiatives];
   }, []);
 
   const filtered = useMemo(() => {
@@ -79,13 +78,14 @@ export function CommandPalette({
       .slice(0, 14);
   }, [entries, query]);
 
-  const handleSelect = (entry: SearchEntry) => {
+  const handleClose = () => {
+    setQuery('');
     onClose();
-    if (entry.external) {
-      window.open(entry.to, '_blank', 'noopener,noreferrer');
-    } else {
-      navigate(entry.to);
-    }
+  };
+
+  const handleSelect = (entry: SearchEntry) => {
+    handleClose();
+    navigate(entry.to);
   };
 
   return (
@@ -96,10 +96,13 @@ export function CommandPalette({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={onClose}
+            onClick={handleClose}
             className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm"
           />
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Quick search"
             initial={{ opacity: 0, y: -12, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.97 }}
@@ -107,18 +110,18 @@ export function CommandPalette({
             className="relative z-10 w-full max-w-2xl glass-panel rounded-2xl overflow-hidden shadow-2xl"
           >
             <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border-subtle)]">
-              <Search className="w-5 h-5 text-cyan-400 shrink-0" />
+              <Search className="w-5 h-5 text-cyan-500 shrink-0" />
               <input
                 autoFocus
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search initiatives, 30s Speaker Booth, Immersion, Live Projects..."
+                placeholder="Search pages, events, Speaker Booth, Live Projects, 13 initiatives..."
                 className="w-full bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
               />
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleClose}
                 className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
                 aria-label="Close search"
               >
@@ -141,7 +144,7 @@ export function CommandPalette({
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <Sparkles className="w-3.5 h-3.5 text-violet-400 shrink-0" />
+                        <Sparkles className="w-3.5 h-3.5 text-violet-500 shrink-0" />
                         <span className="text-sm font-semibold text-[var(--text-primary)] truncate">{item.title}</span>
                         <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--bg-subtle)] text-[var(--text-muted)] shrink-0">
                           {item.group}
@@ -149,7 +152,7 @@ export function CommandPalette({
                       </div>
                       <p className="text-xs text-[var(--text-muted)] truncate mt-0.5 pl-5">{item.subtitle}</p>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-cyan-400 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-cyan-500 shrink-0 transition-transform group-hover:translate-x-0.5" />
                   </button>
                 ))
               )}
