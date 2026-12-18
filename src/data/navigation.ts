@@ -1,35 +1,53 @@
 export interface NavItem {
   label: string;
   to: string;
-  module: 'M1' | 'M2' | 'M3' | 'M4' | 'M5';
   description: string;
-  category:
-    | 'Home & Brand'
-    | 'Skill Tools Studio'
-    | 'Partnerships & Immersion'
-    | 'Community Hub';
+  category: 'Explore' | 'Skill Studio' | 'Community' | 'Partnerships';
   keywords?: string[];
 }
 
-export const MEMBER1_NAV_GROUPS = [
+export interface NavGroup {
+  title: string;
+  items: NavItem[];
+}
+
+export const NAV_GROUPS: NavGroup[] = [
   {
-    title: 'Tools',
+    title: 'Explore',
     items: [
-      { label: '30s Speaker Booth', to: '/speak-booth', module: 'M2' as const, description: '3D reactive voice orb, live transcript & radar scorecard', category: 'Skill Tools Studio' as const },
-      { label: 'Streak Arena', to: '/streak-arena', module: 'M2' as const, description: 'Pause-on-loss rank ladder & QR verified certificates', category: 'Skill Tools Studio' as const },
-      { label: 'LinkedIn Builder', to: '/linkedin-builder', module: 'M2' as const, description: 'Turn wins into formatted LinkedIn cards in seconds', category: 'Skill Tools Studio' as const },
-      { label: 'Find Your Circle', to: '/find-your-circle', module: 'M2' as const, description: '3-question initiative matchmaker & active peers', category: 'Skill Tools Studio' as const },
+      { label: 'Home', to: '/', description: '3D Globe Hero, Audience Selector, Impact & Stats', category: 'Explore' },
+      { label: '13 Initiatives', to: '/initiatives', description: 'Explore all 13 InteractUp ecosystems with search & filters', category: 'Explore' },
+      { label: 'Speaking Guide & FAQ', to: '/faq', description: 'Public speaking roadmap and community FAQs', category: 'Explore' },
+      { label: 'Impact & Brand Report', to: '/impact', description: 'Institutional impact dashboard & one-page PDF kit', category: 'Explore' },
     ],
   },
   {
-    title: 'Programs',
+    title: 'Skill Studio',
     items: [
-      { label: '13 Initiatives', to: '/initiatives', module: 'M1' as const, description: 'Explore all 13 InteractUp ecosystems with category filters', category: 'Home & Brand' as const },
-      { label: 'Live Projects', to: '/live-projects', module: 'M3' as const, description: 'Pan-India field audits, research & 45+ city map', category: 'Partnerships & Immersion' as const },
-      { label: 'College Chapters', to: '/colleges', module: 'M3' as const, description: '7-card partner college benefits & chapter launch', category: 'Partnerships & Immersion' as const },
-      { label: 'University Immersion', to: '/immersion', module: 'M3' as const, description: 'New Delhi Edition pedagogy, mind games & budget estimator', category: 'Partnerships & Immersion' as const },
-      { label: 'Partner With Us', to: '/partner', module: 'M3' as const, description: 'Guided 4-step partnership & proposal wizard', category: 'Partnerships & Immersion' as const },
-      { label: 'Impact & Brand Report', to: '/impact', module: 'M3' as const, description: 'Institutional impact dashboard & one-page PDF kit', category: 'Partnerships & Immersion' as const },
+      { label: '30s Speaker Booth', to: '/speak-booth', description: '3D reactive voice orb, live transcript & radar scorecard', category: 'Skill Studio' },
+      { label: 'Streak Arena', to: '/streak-arena', description: 'Pause-on-loss rank ladder & QR verified certificates', category: 'Skill Studio' },
+      { label: 'LinkedIn Builder', to: '/linkedin-builder', description: 'Turn wins into formatted LinkedIn cards in seconds', category: 'Skill Studio' },
+      { label: 'Find Your Circle', to: '/find-your-circle', description: '3-question initiative matchmaker & sample active peers', category: 'Skill Studio' },
+    ],
+  },
+  {
+    title: 'Community',
+    items: [
+      { label: 'Events & Showcases', to: '/events', description: 'Upcoming speaking sessions, debates & .ics export', category: 'Community' },
+      { label: 'Event Gallery', to: '/gallery', description: 'Highlights across speaking, immersion & global meets', category: 'Community' },
+      { label: 'Announcements', to: '/announcements', description: 'Batch slots, live project calls & chapter updates', category: 'Community' },
+      { label: 'Core Committee', to: '/committee', description: 'Wing leads and tenure rosters across campuses', category: 'Community' },
+      { label: 'Startup Launchpad', to: '/startup', description: 'Co-founder board & MVP testing ground', category: 'Community' },
+      { label: 'Mind Nutrients Hub', to: '/mind-nutrients', description: 'Invite-only 6–7 builder peer teaching circles', category: 'Community' },
+    ],
+  },
+  {
+    title: 'Partnerships',
+    items: [
+      { label: 'Live Projects', to: '/live-projects', description: 'Pan-India field audits, research & 45+ city map', category: 'Partnerships' },
+      { label: 'College Chapters', to: '/colleges', description: '7 partner college benefits & chapter launch', category: 'Partnerships' },
+      { label: 'University Immersion', to: '/immersion', description: 'New Delhi Edition pedagogy, mind games & estimator', category: 'Partnerships' },
+      { label: 'Partner With Us', to: '/partner', description: 'Guided 4-step partnership & proposal wizard', category: 'Partnerships' },
     ],
   },
   {
@@ -45,13 +63,8 @@ export const MEMBER1_NAV_GROUPS = [
   },
 ];
 
-export const MEMBER2_STUB_ROUTES: NavItem[] = [
-  { label: 'Events & Showcases', to: '/events', module: 'M4', description: 'Active competitions, countdowns & calendar (.ics)', category: 'Community Hub' },
-  { label: 'Event Gallery', to: '/gallery', module: 'M4', description: 'Masonry gallery & lightbox', category: 'Community Hub' },
-  { label: 'Announcements', to: '/announcements', module: 'M4', description: 'Batch slots & city chapter meetups', category: 'Community Hub' },
-  { label: 'Core Committee', to: '/committee', module: 'M4', description: 'Tenure rosters & department leaders', category: 'Community Hub' },
-  { label: 'Startup Launchpad', to: '/startup', module: 'M4', description: 'Co-founder cards & pitch submissions', category: 'Community Hub' },
-  { label: 'Mind Nutrients Hub', to: '/mind-nutrients', module: 'M4', description: 'Invite-only peer teaching circles', category: 'Community Hub' },
-  { label: 'Member Portal', to: '/portal', module: 'M5', description: 'Leaderboard, Career Vault & XP check-ins', category: 'Community Hub' },
-  { label: 'Master Admin Console', to: '/admin', module: 'M5', description: 'Publish announcements & review startup pitches', category: 'Community Hub' },
+export const PORTAL_NAV_ITEMS: NavItem[] = [
+  { label: 'Member Sign-In', to: '/login', description: 'Preview Member Portal or Admin Console locally', category: 'Community' },
+  { label: 'Member Portal', to: '/portal', description: 'Career Vault, Leaderboard & Peer Ratings', category: 'Community' },
+  { label: 'Admin Console', to: '/admin', description: 'Local management for inquiries, events & notices', category: 'Community' },
 ];

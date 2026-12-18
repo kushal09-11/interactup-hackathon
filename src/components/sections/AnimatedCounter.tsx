@@ -1,17 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
+import { useReducedMotion } from '../three/Safe3DCanvas';
 
 export function AnimatedCounter({ target, suffix = '' }: { target: number; suffix?: string }) {
+  const reducedMotion = useReducedMotion();
   const [val, setVal] = useState(0);
   const ref = useRef<HTMLSpanElement | null>(null);
   const started = useRef(false);
 
   useEffect(() => {
+    if (reducedMotion) return;
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setVal(target);
-      return;
-    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -33,11 +32,13 @@ export function AnimatedCounter({ target, suffix = '' }: { target: number; suffi
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [target]);
+  }, [target, reducedMotion]);
+
+  const displayed = reducedMotion ? target : val;
 
   return (
     <span ref={ref}>
-      {val.toLocaleString('en-IN')}
+      {displayed.toLocaleString('en-IN')}
       {suffix}
     </span>
   );

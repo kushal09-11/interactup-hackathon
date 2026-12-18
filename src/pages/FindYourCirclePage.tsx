@@ -121,7 +121,7 @@ export function FindYourCirclePage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
       <div className="text-center max-w-3xl mx-auto space-y-3">
-        <Badge tone="emerald">Smart Matchmaker • Module 2</Badge>
+        <Badge tone="emerald">Smart Matchmaker</Badge>
         <h1 className="text-3xl sm:text-5xl font-black text-[var(--text-primary)]">
           FIND YOUR PERFECT CIRCLE
         </h1>

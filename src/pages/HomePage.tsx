@@ -202,10 +202,10 @@ export function HomePage() {
     tools: (
       <section key="tools" className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2">
-            <Badge tone="cyan">Interactive Skill Tools Studio &bull; Module 2</Badge>
-            <h2 className="text-3xl sm:text-5xl font-extrabold uppercase tracking-[-0.04em] leading-[0.95] text-[var(--text-primary)]">
-              Don&apos;t just watch. Try the studio.
+          <div>
+            <Badge tone="cyan">Interactive Skill Studio</Badge>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] mt-2">
+              DON&apos;T JUST WATCH. TRY THE STUDIO!
             </h2>
           </div>
           <Link to="/speak-booth" className="mit-pill inline-flex items-center gap-1.5 self-start sm:self-auto">
@@ -493,41 +493,67 @@ export function HomePage() {
   };
 
   return (
-    <div className="w-full">
-      {/* 1. MOLTEN INK 3D-SHADED HERO WITH TRANSLUCENT 3D GLASS MICROPHONE */}
-      <MoltenHero
-        name="Interact"
-        script="Up"
-        tagline="You don't have to be great to start, but you have to start to be great. A 100% free global public speaking, debate & leadership ecosystem for students, professionals & founders."
-        isDark={isDark}
-        floatingVisual={
-          <Safe3DContainer fallback={null}>
-            <HeroMic3D isDark={isDark} />
-          </Safe3DContainer>
-        }
-      >
-        <div className="flex flex-wrap items-center gap-3">
-          <Button to="/find-your-circle" size="lg">
-            Find Your Circle <ArrowRight className="w-4 h-4" />
-          </Button>
-          <Button
-            variant="secondary"
-            size="lg"
-            href={EXTERNAL_LINKS.whatsappCommunity}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <MessageCircle className="w-4 h-4" /> Join WhatsApp
-          </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            href={EXTERNAL_LINKS.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <LinkedInIcon className="w-4 h-4" /> LinkedIn
-          </Button>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-20">
+      {/* 1. IMMERSIVE 3D HERO */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center pt-2">
+        <div className="lg:col-span-7 space-y-6">
+          <Badge tone="cyan">
+            GLOBAL &amp; PAN-INDIA ECOSYSTEM &bull; 6,000+ MEMBERS &bull; 45+ CAMPUSES
+          </Badge>
+
+          <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-black leading-[1.08] tracking-tight text-[var(--text-primary)]">
+            YOU DON&apos;T HAVE TO BE GREAT TO{' '}
+            <span className="bg-gradient-to-r from-violet-700 via-purple-600 to-cyan-700 dark:from-violet-400 dark:via-cyan-400 dark:to-emerald-400 bg-clip-text text-transparent">
+              START
+            </span>
+            , BUT YOU HAVE TO START TO BE{' '}
+            <span className="bg-gradient-to-r from-cyan-700 via-teal-600 to-amber-600 dark:from-cyan-400 dark:to-amber-300 bg-clip-text text-transparent">
+              GREAT
+            </span>
+            .
+          </h1>
+
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed max-w-2xl">
+            A 100% free global public speaking &amp; leadership community built for students across every discipline (Engineering, Medical, Law, Management, Commerce, Arts &amp; Sciences), working professionals, and founders to conquer stage fear, master impromptu speaking and debates, execute live industry projects, and connect worldwide.
+          </p>
+
+          {/* Primary CTAs */}
+          <div className="flex flex-wrap items-center gap-3">
+            <Button to="/find-your-circle" size="lg">
+              Find Your Circle <ArrowRight className="w-4 h-4" />
+            </Button>
+            <Button
+              variant="secondary"
+              size="lg"
+              href={EXTERNAL_LINKS.whatsappCommunity}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle className="w-4 h-4" /> Join Official WhatsApp
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              href={EXTERNAL_LINKS.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <LinkedInIcon className="w-4 h-4 text-cyan-400" /> Follow on LinkedIn
+            </Button>
+          </div>
+
+          {/* Audience Chips */}
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <Link to="/speak-booth">
+              <Chip active>🎙️ For Students • Free Clubs &amp; Debates</Chip>
+            </Link>
+            <Link to="/colleges">
+              <Chip>🏛️ For Colleges • Campus Chapters</Chip>
+            </Link>
+            <Link to="/live-projects">
+              <Chip>💼 Live Projects • Pan-India Execution</Chip>
+            </Link>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 pt-1">

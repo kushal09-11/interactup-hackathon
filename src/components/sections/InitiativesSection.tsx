@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Clock, Users, CheckCircle2, ArrowUpRight, ChevronDown, ChevronUp } from 'lucide-react';
@@ -21,24 +21,39 @@ const ACCENT_GLOW: Record<Initiative['accent'], string> = {
 export function InitiativesSection({
   focusedId,
   compactHeader = false,
+  searchQuery = '',
+  onClearSearch,
 }: {
   focusedId?: string | null;
   compactHeader?: boolean;
+  searchQuery?: string;
+  onClearSearch?: () => void;
 }) {
   const [activeFilter, setActiveFilter] = useState<'all' | InitiativeCategory>('all');
   const [expandedId, setExpandedId] = useState<string | null>(focusedId || null);
+  const [prevFocusedId, setPrevFocusedId] = useState(focusedId);
 
-  useEffect(() => {
+  if (focusedId !== prevFocusedId) {
+    setPrevFocusedId(focusedId);
     if (focusedId) {
       setExpandedId(focusedId);
       setActiveFilter('all');
     }
-  }, [focusedId]);
+  }
 
-  const filtered = useMemo(
-    () => (activeFilter === 'all' ? INITIATIVES : INITIATIVES.filter((i) => i.category === activeFilter)),
-    [activeFilter]
-  );
+  const filtered = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return INITIATIVES.filter((item) => {
+      const matchCat = activeFilter === 'all' || item.category === activeFilter;
+      const matchQ =
+        !q ||
+        item.name.toLowerCase().includes(q) ||
+        item.subtitle.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q) ||
+        item.audience.toLowerCase().includes(q);
+      return matchCat && matchQ;
+    });
+  }, [activeFilter, searchQuery]);
 
   return (
     <section className="space-y-8" id="initiatives">
@@ -65,6 +80,23 @@ export function InitiativesSection({
       </div>
 
       {/* 3D Interactive Initiative Grid */}
+      {filtered.length === 0 ? (
+        <div className="glass-panel rounded-2xl p-10 text-center space-y-3">
+          <p className="text-base font-bold text-[var(--text-primary)]">
+            No initiatives matched &ldquo;{searchQuery}&rdquo;
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveFilter('all');
+              onClearSearch?.();
+            }}
+            className="px-4 py-2 rounded-xl border border-[var(--border-strong)] text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+          >
+            Clear Filters
+          </button>
+        </div>
+      ) : (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         <AnimatePresence mode="popLayout">
           {filtered.map((item) => {
@@ -74,7 +106,7 @@ export function InitiativesSection({
               <motion.div
                 key={item.id}
                 layout
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0.96, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.22 }}
@@ -162,7 +194,7 @@ export function InitiativesSection({
                     {isInternal ? (
                       <Link
                         to={item.applyUrl}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[var(--accent-bg)] text-[var(--accent-fg)] border-[1.5px] border-[var(--ink-border)] text-[11px] font-bold uppercase tracking-wider hover:-translate-y-0.5 transition-all"
+                        className="inline-flex items-center gap-1 whitespace-nowrap px-3 py-1.5 rounded-xl bg-violet-500/15 border border-violet-500/35 text-xs font-bold text-violet-700 dark:text-violet-300 hover:bg-violet-500/25 transition-colors"
                       >
                         Explore <ArrowUpRight className="w-3.5 h-3.5" />
                       </Link>
@@ -171,7 +203,7 @@ export function InitiativesSection({
                         href={item.applyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#9ff27a] text-[#0d0d0d] border-[1.5px] border-[#0d0d0d] text-[11px] font-bold uppercase tracking-wider hover:-translate-y-0.5 transition-all"
+                        className="inline-flex items-center gap-1 whitespace-nowrap px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-600/35 dark:border-emerald-500/35 text-xs font-bold text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/25 transition-colors"
                       >
                         Join / Apply <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
@@ -183,6 +215,7 @@ export function InitiativesSection({
           })}
         </AnimatePresence>
       </div>
+      )}
     </section>
   );
 }

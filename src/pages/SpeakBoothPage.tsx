@@ -10,6 +10,7 @@ import {
   History,
   Shuffle,
   Play,
+  ShieldCheck,
 } from 'lucide-react';
 import {
   FILLER_WORDS,
@@ -24,7 +25,7 @@ import { useToast } from '../context/ToastContext';
 
 const VoiceOrb3D = lazy(() => import('../components/three/VoiceOrb3D'));
 
-type BoothStatus = 'ready' | 'countdown' | 'recording' | 'completed';
+type BoothStatus = 'ready' | 'countdown' | 'recording' | 'processing' | 'completed' | 'error';
 
 interface SpeechMetrics {
   fluency: number;
@@ -188,7 +189,7 @@ export function SpeakBoothPage() {
   const [status, setStatus] = useState<BoothStatus>('ready');
   const [countdown, setCountdown] = useState(3);
   const [secondsLeft, setSecondsLeft] = useState(SPEAKING_MODES[0].durationSec);
-  const [audioLevel, setAudioLevel] = useState(0);
+  const audioLevelRef = useRef(0);
   const [transcript, setTranscript] = useState('');
   const [interimText, setInterimText] = useState('');
   const [micError, setMicError] = useState<string | null>(null);
@@ -259,59 +260,64 @@ export function SpeakBoothPage() {
       audioCtxRef.current = null;
     }
     analyserRef.current = null;
-    setAudioLevel(0);
+    audioLevelRef.current = 0;
   }, []);
 
   useEffect(() => () => cleanupMedia(), [cleanupMedia]);
 
   useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Draw flat resting wave when idle so we don't burn CPU at 60fps
+    if (status !== 'recording' && status !== 'countdown') {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(139, 92, 246, 0.45)';
+      ctx.beginPath();
+      for (let x = 0; x < w; x++) {
+        const y = h / 2 + Math.sin(x * 0.04) * 5;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      return;
+    }
+
     let active = true;
     const drawWaveform = () => {
       if (!active) return;
-      const canvas = canvasRef.current;
       const analyser = analyserRef.current;
-      if (canvas) {
-        const ctx = canvas.getContext('2d');
-        if (ctx) {
-          const w = canvas.width;
-          const h = canvas.height;
-          ctx.clearRect(0, 0, w, h);
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
 
-          if (analyser) {
-            const data = new Uint8Array(analyser.frequencyBinCount);
-            analyser.getByteTimeDomainData(data);
+      if (analyser) {
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        analyser.getByteTimeDomainData(data);
 
-            let sumSq = 0;
-            ctx.lineWidth = 2.5;
-            ctx.strokeStyle = '#22d3ee';
-            ctx.beginPath();
-            const slice = w / data.length;
-            for (let i = 0; i < data.length; i++) {
-              const norm = (data[i] - 128) / 128;
-              sumSq += norm * norm;
-              const y = ((data[i] / 128) * h) / 2;
-              if (i === 0) ctx.moveTo(0, y);
-              else ctx.lineTo(i * slice, y);
-            }
-            ctx.stroke();
-
-            const rms = Math.sqrt(sumSq / data.length);
-            audibleFramesRef.current.total += 1;
-            if (rms > 0.03) audibleFramesRef.current.audible += 1;
-            setAudioLevel(Math.min(1, rms * 5.2));
-          } else {
-            ctx.lineWidth = 2;
-            ctx.strokeStyle = 'rgba(139, 92, 246, 0.5)';
-            ctx.beginPath();
-            const t = Date.now() * 0.004;
-            for (let x = 0; x < w; x++) {
-              const y = h / 2 + Math.sin(x * 0.04 + t) * 7;
-              if (x === 0) ctx.moveTo(x, y);
-              else ctx.lineTo(x, y);
-            }
-            ctx.stroke();
-          }
+        let sumSq = 0;
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#22d3ee';
+        ctx.beginPath();
+        const slice = w / data.length;
+        for (let i = 0; i < data.length; i++) {
+          const norm = (data[i] - 128) / 128;
+          sumSq += norm * norm;
+          const y = ((data[i] / 128) * h) / 2;
+          if (i === 0) ctx.moveTo(0, y);
+          else ctx.lineTo(i * slice, y);
         }
+        ctx.stroke();
+
+        const rms = Math.sqrt(sumSq / data.length);
+        audibleFramesRef.current.total += 1;
+        if (rms > 0.03) audibleFramesRef.current.audible += 1;
+        audioLevelRef.current = Math.min(1, rms * 5.2);
       }
       rafRef.current = requestAnimationFrame(drawWaveform);
     };
@@ -321,7 +327,7 @@ export function SpeakBoothPage() {
       active = false;
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, []);
+  }, [status]);
 
   const finishSession = useCallback(
     (overrideTranscript?: string) => {
@@ -359,21 +365,27 @@ export function SpeakBoothPage() {
   // Countdown -> Recording timer effect
   useEffect(() => {
     if (status === 'countdown') {
-      if (countdown <= 0) {
-        setStatus('recording');
-        startTimeRef.current = Date.now();
-        return;
-      }
-      const id = window.setTimeout(() => setCountdown((c) => c - 1), 850);
+      const id = window.setTimeout(() => {
+        if (countdown <= 1) {
+          startTimeRef.current = Date.now();
+          setCountdown(0);
+          setStatus('recording');
+        } else {
+          setCountdown((c) => c - 1);
+        }
+      }, 850);
       return () => window.clearTimeout(id);
     }
 
     if (status === 'recording') {
-      if (secondsLeft <= 0) {
-        finishSession();
-        return;
-      }
-      const id = window.setTimeout(() => setSecondsLeft((s) => s - 1), 1000);
+      const id = window.setTimeout(() => {
+        if (secondsLeft <= 1) {
+          setSecondsLeft(0);
+          finishSession();
+        } else {
+          setSecondsLeft((s) => s - 1);
+        }
+      }, 1000);
       return () => window.clearTimeout(id);
     }
   }, [status, countdown, secondsLeft, finishSession]);
@@ -449,6 +461,7 @@ export function SpeakBoothPage() {
       setCountdown(3);
       setStatus('countdown');
     } catch {
+      setStatus('error');
       setMicError(
         'Microphone permission was denied or no microphone was found. You can allow mic access in browser settings or click "Simulate Demo Delivery" below to test the diagnostic scorecard.'
       );
@@ -487,7 +500,7 @@ export function SpeakBoothPage() {
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="space-y-3 max-w-2xl">
-          <Badge tone="rose">Stage Anxiety Annihilator • Module 2</Badge>
+          <Badge tone="rose">Stage Anxiety Annihilator</Badge>
           <h1 className="text-3xl sm:text-5xl font-black text-[var(--text-primary)]">
             THE 30-SECOND SPEAKER BOOTH
           </h1>
@@ -525,7 +538,9 @@ export function SpeakBoothPage() {
                 {status === 'ready' && `Microphone Ready • ${activeMode.label}`}
                 {status === 'countdown' && `Starting in ${countdown}...`}
                 {status === 'recording' && 'Live Recording — Speak Confidently!'}
+                {status === 'processing' && 'Analyzing speech metrics...'}
                 {status === 'completed' && 'Speech Completed & Analyzed'}
+                {status === 'error' && 'Microphone Unavailable — Try Demo Mode'}
               </span>
             </div>
 
@@ -544,7 +559,7 @@ export function SpeakBoothPage() {
                 </div>
               }
             >
-              <VoiceOrb3D audioLevel={audioLevel} status={status} />
+              <VoiceOrb3D audioLevelRef={audioLevelRef} status={status} />
             </Safe3DContainer>
 
             {status === 'countdown' && (
@@ -611,9 +626,16 @@ export function SpeakBoothPage() {
             </div>
           )}
 
+          <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-600/25 flex items-start gap-2 text-xs text-emerald-800 dark:text-emerald-300">
+            <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
+            <span>
+              <strong>Browser-Only Privacy:</strong> Audio is analyzed locally for pace and filler words. Recordings are never uploaded to InteractUp servers. Speech scores are heuristic browser diagnostics.
+            </span>
+          </div>
+
           {/* Action Controls */}
           <div className="flex flex-wrap items-center gap-3">
-            {status === 'ready' || status === 'completed' ? (
+            {status === 'ready' || status === 'completed' || status === 'error' ? (
               <Button size="lg" onClick={startChallenge}>
                 <Mic className="w-4 h-4" /> Start {activeMode.durationSec}s Challenge
               </Button>

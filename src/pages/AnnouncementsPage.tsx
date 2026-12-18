@@ -1,137 +1,128 @@
-import { useMemo, useState } from 'react';
-import { Bell, Pin, Bookmark, Search, ArrowUpRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Bell, Bookmark, ArrowRight } from 'lucide-react';
 import { INITIAL_ANNOUNCEMENTS, type AnnouncementItem } from '../data/community';
 import { Badge, Button, Card, Chip } from '../components/ui';
 
-const CUSTOM_ANN_KEY = 'interactup_custom_announcements';
-const SAVED_ANN_KEY = 'interactup_saved_announcements';
-const CATS = ['All', 'Batch Slot', 'City Meetup', 'Competition', 'Partnership'] as const;
+const ANNOUNCEMENTS_KEY = 'interactup_announcements_v1';
+const BOOKMARKS_KEY = 'interactup_saved_announcements_v1';
+
+function loadAnnouncements(): AnnouncementItem[] {
+  try {
+    const raw = localStorage.getItem(ANNOUNCEMENTS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as AnnouncementItem[];
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch {
+    // Ignore storage error
+  }
+  return INITIAL_ANNOUNCEMENTS;
+}
 
 export function AnnouncementsPage() {
-  const [query, setQuery] = useState('');
-  const [cat, setCat] = useState<(typeof CATS)[number]>('All');
-  const [saved, setSaved] = useState<string[]>(() => {
+  const [items] = useState<AnnouncementItem[]>(loadAnnouncements);
+  const [catFilter, setCatFilter] = useState<'All' | AnnouncementItem['category'] | 'Saved'>('All');
+  const [savedIds, setSavedIds] = useState<string[]>(() => {
     try {
-      return JSON.parse(localStorage.getItem(SAVED_ANN_KEY) || '[]');
+      const raw = localStorage.getItem(BOOKMARKS_KEY);
+      return raw ? (JSON.parse(raw) as string[]) : [];
     } catch {
       return [];
     }
   });
 
-  const allAnnouncements = useMemo<AnnouncementItem[]>(() => {
+  useEffect(() => {
     try {
-      const custom = JSON.parse(localStorage.getItem(CUSTOM_ANN_KEY) || '[]') as AnnouncementItem[];
-      return [...custom, ...INITIAL_ANNOUNCEMENTS];
+      localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(savedIds));
     } catch {
-      return INITIAL_ANNOUNCEMENTS;
+      // Ignore
     }
-  }, []);
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return allAnnouncements.filter((a) => {
-      const matchCat = cat === 'All' || a.category === cat;
-      const matchQ = !q || a.title.toLowerCase().includes(q) || a.body.toLowerCase().includes(q);
-      return matchCat && matchQ;
-    });
-  }, [allAnnouncements, cat, query]);
+  }, [savedIds]);
 
   const toggleSave = (id: string) => {
-    setSaved((prev) => {
-      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
-      try {
-        localStorage.setItem(SAVED_ANN_KEY, JSON.stringify(next));
-      } catch {
-        // ignore
-      }
-      return next;
-    });
+    setSavedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
+  const filtered = items.filter((item) => {
+    if (catFilter === 'All') return true;
+    if (catFilter === 'Saved') return savedIds.includes(item.id);
+    return item.category === catFilter;
+  });
+
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="space-y-3">
-        <Badge tone="amber">Announcements &amp; Batch Board</Badge>
-        <h1 className="text-4xl sm:text-6xl font-extrabold uppercase tracking-[-0.04em] leading-[0.94] text-[var(--text-primary)]">
-          Live community pulse.
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+      <div className="space-y-3 max-w-3xl">
+        <Badge tone="amber">
+          <Bell className="w-3.5 h-3.5" /> Announcements &amp; Bulletins
+        </Badge>
+        <h1 className="text-3xl sm:text-5xl font-black text-[var(--text-primary)]">
+          Community Updates &amp; Batch Slots
         </h1>
-        <p className="text-sm sm:text-base font-medium text-[var(--text-secondary)]">
-          Fluency micro-batch slots, Pan-India audit openings, city meetups, and national competition deadlines.
+        <p className="text-sm sm:text-base text-[var(--text-secondary)]">
+          Track open fluency cohorts, city meetups, live project calls, and university immersion windows. Bookmark notices locally to revisit them later.
         </p>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-        <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search announcements..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-full border-[1.5px] border-[var(--ink-border)] bg-[var(--bg-elevated)] text-sm font-medium text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
-          />
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {CATS.map((c) => (
-            <Chip key={c} active={cat === c} onClick={() => setCat(c)}>
-              {c}
-            </Chip>
-          ))}
-        </div>
+      <div className="flex flex-wrap gap-2">
+        {(['All', 'Batch Slot', 'Live Project', 'City Meetup', 'Update', 'Saved'] as const).map((tab) => (
+          <Chip key={tab} active={catFilter === tab} onClick={() => setCatFilter(tab)}>
+            {tab === 'Saved' ? `Saved (${savedIds.length})` : tab}
+          </Chip>
+        ))}
       </div>
 
-      <div className="space-y-4">
-        {filtered.map((item) => {
-          const isSaved = saved.includes(item.id);
-          const isExternal = item.actionUrl.startsWith('http');
-          return (
-            <Card key={item.id} hover className="p-6 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge tone={item.accent}>{item.category}</Badge>
-                  {item.pinned && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[var(--text-primary)]">
-                      <Pin className="w-3 h-3" /> Pinned
-                    </span>
-                  )}
-                  <span className="text-[11px] font-bold text-[var(--text-muted)]">{item.date}</span>
+      {filtered.length === 0 ? (
+        <Card className="p-10 text-center space-y-3">
+          <p className="text-base font-bold text-[var(--text-primary)]">
+            {catFilter === 'Saved' ? 'No bookmarked announcements yet.' : 'No announcements in this category.'}
+          </p>
+          <Button variant="outline" onClick={() => setCatFilter('All')}>
+            Show All Updates
+          </Button>
+        </Card>
+      ) : (
+        <div className="space-y-4">
+          {filtered.map((item) => {
+            const isSaved = savedIds.includes(item.id);
+            return (
+              <Card key={item.id} hover className="p-6 space-y-3">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge tone={item.priority === 'high' ? 'amber' : 'cyan'}>{item.category}</Badge>
+                    {item.priority === 'high' && <Badge tone="rose">Priority</Badge>}
+                    <span className="text-xs font-medium text-[var(--text-muted)]">{item.date}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => toggleSave(item.id)}
+                    aria-pressed={isSaved}
+                    aria-label={isSaved ? 'Remove bookmark' : 'Bookmark announcement'}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+                      isSaved
+                        ? 'bg-violet-500/15 border-violet-500/40 text-violet-500 dark:text-violet-300'
+                        : 'bg-[var(--bg-subtle)] border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    <Bookmark className="w-3.5 h-3.5" fill={isSaved ? 'currentColor' : 'none'} />
+                    {isSaved ? 'Saved' : 'Save'}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => toggleSave(item.id)}
-                  className={`p-2 rounded-full border-[1.5px] border-[var(--ink-border)] transition-colors cursor-pointer ${
-                    isSaved
-                      ? 'bg-[var(--accent-bg)] text-[var(--accent-fg)]'
-                      : 'text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
-                  }`}
-                  aria-label="Bookmark announcement"
-                >
-                  <Bookmark className="w-3.5 h-3.5" fill={isSaved ? 'currentColor' : 'none'} />
-                </button>
-              </div>
-              <h2 className="text-xl font-extrabold text-[var(--text-primary)]">{item.title}</h2>
-              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{item.body}</p>
-              <div className="pt-1">
-                {isExternal ? (
-                  <Button size="sm" href={item.actionUrl} target="_blank" rel="noopener noreferrer">
-                    {item.actionLabel} <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Button>
-                ) : (
-                  <Button size="sm" to={item.actionUrl}>
-                    {item.actionLabel} <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Button>
+
+                <h2 className="text-xl font-extrabold text-[var(--text-primary)]">{item.title}</h2>
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">{item.body}</p>
+
+                {item.ctaTo && item.ctaLabel && (
+                  <div className="pt-1">
+                    <Button to={item.ctaTo} variant="outline" size="sm">
+                      {item.ctaLabel} <ArrowRight className="w-3.5 h-3.5" />
+                    </Button>
+                  </div>
                 )}
-              </div>
-            </Card>
-          );
-        })}
-        {filtered.length === 0 && (
-          <Card className="p-10 text-center space-y-2">
-            <Bell className="w-8 h-8 mx-auto text-[var(--text-muted)]" />
-            <p className="text-sm font-bold text-[var(--text-primary)]">No matching announcements</p>
-          </Card>
-        )}
-      </div>
+              </Card>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

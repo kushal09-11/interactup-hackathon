@@ -102,7 +102,7 @@ export function LinkedInBuilderPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
       <div className="space-y-3 max-w-3xl">
-        <Badge tone="cyan">Personal Branding Engine • Module 2</Badge>
+        <Badge tone="cyan">Personal Branding Engine</Badge>
         <h1 className="text-3xl sm:text-5xl font-black text-[var(--text-primary)]">
           VIRAL LINKEDIN PORTFOLIO BUILDER
         </h1>

@@ -11,7 +11,6 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import QRCode from 'qrcode';
-import { jsPDF } from 'jspdf';
 import { STREAK_LEVELS } from '../data/tools';
 import {
   INITIAL_STREAK_STATE,
@@ -85,8 +84,9 @@ export function StreakArenaPage() {
     showToast('Verified Certificate Generated', `Verification ID: ${cert.id}`, 'success');
   };
 
-  const handleDownloadPdf = () => {
+  const handleDownloadPdf = async () => {
     if (!generatedCert) return;
+    const { jsPDF } = await import('jspdf');
     const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
     doc.setFillColor(15, 23, 42);
     doc.rect(0, 0, 297, 210, 'F');
@@ -140,7 +140,7 @@ export function StreakArenaPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
       <div className="space-y-3 max-w-3xl">
-        <Badge tone="amber">Streak Rewards Ladder • Module 2</Badge>
+        <Badge tone="amber">Streak Rewards Ladder</Badge>
         <h1 className="text-3xl sm:text-5xl font-black text-[var(--text-primary)]">
           CERTIFICATE STREAK ARENA
         </h1>

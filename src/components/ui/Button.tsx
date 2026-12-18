@@ -33,9 +33,9 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink | ButtonAsAnchor;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-[var(--accent-bg)] text-[var(--accent-fg)] border-[1.5px] border-[var(--ink-border)] shadow-[3px_3px_0px_var(--ink-shadow)] hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_var(--ink-shadow)]',
+    'bg-gradient-to-r from-violet-600 via-purple-600 to-cyan-600 text-white shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 hover:brightness-110 border border-white/10',
   secondary:
-    'bg-[#9ff27a] text-[#0d0d0d] border-[1.5px] border-[#0d0d0d] shadow-[3px_3px_0px_#0d0d0d] hover:-translate-y-0.5 hover:bg-[#b5f896]',
+    'bg-emerald-500/15 text-emerald-800 border border-emerald-600/40 hover:bg-emerald-500/25 dark:text-emerald-300 dark:border-emerald-500/35',
   outline:
     'bg-transparent text-[var(--text-primary)] border-[1.5px] border-[var(--ink-border)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-fg)]',
   ghost:
@@ -52,7 +52,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 
 export function Button(props: ButtonProps) {
   const { variant = 'primary', size = 'md', className = '', children } = props;
-  const classes = `inline-flex items-center justify-center font-semibold transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none cursor-pointer ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`;
+  const classes = `inline-flex items-center justify-center whitespace-nowrap font-semibold transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none cursor-pointer ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`;
 
   if ('to' in props && props.to) {
     return (

@@ -1,85 +1,108 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import { PersonaProvider } from './context/PersonaContext';
+import { AuthProvider } from './context/AuthContext';
 import { AppShell } from './components/layout/AppShell';
 
-// Module 1: Brand Shell & Home Experience
-import { HomePage } from './pages/HomePage';
-import { InitiativesPage } from './pages/InitiativesPage';
-import { FaqPage } from './pages/FaqPage';
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+const InitiativesPage = lazy(() => import('./pages/InitiativesPage').then((m) => ({ default: m.InitiativesPage })));
+const FaqPage = lazy(() => import('./pages/FaqPage').then((m) => ({ default: m.FaqPage })));
 
-// Module 2: Interactive Skill Tools Studio
-import { SpeakBoothPage } from './pages/SpeakBoothPage';
-import { StreakArenaPage } from './pages/StreakArenaPage';
-import { VerifyCertificatePage } from './pages/VerifyCertificatePage';
-import { LinkedInBuilderPage } from './pages/LinkedInBuilderPage';
-import { FindYourCirclePage } from './pages/FindYourCirclePage';
+const SpeakBoothPage = lazy(() => import('./pages/SpeakBoothPage').then((m) => ({ default: m.SpeakBoothPage })));
+const StreakArenaPage = lazy(() => import('./pages/StreakArenaPage').then((m) => ({ default: m.StreakArenaPage })));
+const VerifyCertificatePage = lazy(() =>
+  import('./pages/VerifyCertificatePage').then((m) => ({ default: m.VerifyCertificatePage }))
+);
+const LinkedInBuilderPage = lazy(() =>
+  import('./pages/LinkedInBuilderPage').then((m) => ({ default: m.LinkedInBuilderPage }))
+);
+const FindYourCirclePage = lazy(() =>
+  import('./pages/FindYourCirclePage').then((m) => ({ default: m.FindYourCirclePage }))
+);
 
-// Module 3: Partnerships, Programs & Impact
-import { LiveProjectsPage } from './pages/LiveProjectsPage';
-import { CollegesPage } from './pages/CollegesPage';
-import { PartnerPage } from './pages/PartnerPage';
-import { ImmersionPage } from './pages/ImmersionPage';
-import { ImpactPage } from './pages/ImpactPage';
+const LiveProjectsPage = lazy(() => import('./pages/LiveProjectsPage').then((m) => ({ default: m.LiveProjectsPage })));
+const CollegesPage = lazy(() => import('./pages/CollegesPage').then((m) => ({ default: m.CollegesPage })));
+const PartnerPage = lazy(() => import('./pages/PartnerPage').then((m) => ({ default: m.PartnerPage })));
+const ImmersionPage = lazy(() => import('./pages/ImmersionPage').then((m) => ({ default: m.ImmersionPage })));
+const ImpactPage = lazy(() => import('./pages/ImpactPage').then((m) => ({ default: m.ImpactPage })));
 
-// Module 4 & 5: Complete interactup.in Community Hub, Portal & Admin
-import { EventsPage } from './pages/EventsPage';
-import { GalleryPage } from './pages/GalleryPage';
-import { AnnouncementsPage } from './pages/AnnouncementsPage';
-import { CommitteePage } from './pages/CommitteePage';
-import { StartupLabPage } from './pages/StartupLabPage';
-import { MindNutrientsPage } from './pages/MindNutrientsPage';
-import { MemberPortalPage } from './pages/MemberPortalPage';
-import { AdminConsolePage } from './pages/AdminConsolePage';
+const EventsPage = lazy(() => import('./pages/EventsPage').then((m) => ({ default: m.EventsPage })));
+const GalleryPage = lazy(() => import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage })));
+const AnnouncementsPage = lazy(() => import('./pages/AnnouncementsPage').then((m) => ({ default: m.AnnouncementsPage })));
+const CommitteePage = lazy(() => import('./pages/CommitteePage').then((m) => ({ default: m.CommitteePage })));
+const StartupPage = lazy(() => import('./pages/StartupPage').then((m) => ({ default: m.StartupPage })));
+const MindNutrientsPage = lazy(() => import('./pages/MindNutrientsPage').then((m) => ({ default: m.MindNutrientsPage })));
+const LoginPage = lazy(() => import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })));
+const PortalPage = lazy(() => import('./pages/PortalPage').then((m) => ({ default: m.PortalPage })));
+const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
+
+function RouteFallback() {
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 flex items-center justify-center">
+      <div className="flex items-center gap-3 text-sm font-semibold text-[var(--text-muted)]">
+        <span className="w-4 h-4 rounded-full border-2 border-cyan-400 border-t-transparent animate-spin" />
+        Loading page...
+      </div>
+    </div>
+  );
+}
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <ToastProvider>
-        <PersonaProvider>
-          <BrowserRouter>
-            <AppShell>
-              <Routes>
-                {/* Module 1 */}
-                <Route path="/" element={<HomePage />} />
-                <Route path="/initiatives" element={<InitiativesPage />} />
-                <Route path="/faq" element={<FaqPage />} />
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <ToastProvider>
+          <AuthProvider>
+            <PersonaProvider>
+              <BrowserRouter>
+                <AppShell>
+                  <Suspense fallback={<RouteFallback />}>
+                    <Routes>
+                      {/* Core & Brand */}
+                      <Route path="/" element={<HomePage />} />
+                      <Route path="/initiatives" element={<InitiativesPage />} />
+                      <Route path="/faq" element={<FaqPage />} />
 
-                {/* Module 2 */}
-                <Route path="/speak-booth" element={<SpeakBoothPage />} />
-                <Route path="/booth" element={<Navigate to="/speak-booth" replace />} />
-                <Route path="/streak-arena" element={<StreakArenaPage />} />
-                <Route path="/verify" element={<VerifyCertificatePage />} />
-                <Route path="/verify/:id" element={<VerifyCertificatePage />} />
-                <Route path="/linkedin-builder" element={<LinkedInBuilderPage />} />
-                <Route path="/find-your-circle" element={<FindYourCirclePage />} />
+                      {/* Interactive Skill Studio */}
+                      <Route path="/speak-booth" element={<SpeakBoothPage />} />
+                      <Route path="/booth" element={<Navigate to="/speak-booth" replace />} />
+                      <Route path="/streak-arena" element={<StreakArenaPage />} />
+                      <Route path="/verify" element={<VerifyCertificatePage />} />
+                      <Route path="/verify/:id" element={<VerifyCertificatePage />} />
+                      <Route path="/linkedin-builder" element={<LinkedInBuilderPage />} />
+                      <Route path="/find-your-circle" element={<FindYourCirclePage />} />
 
-                {/* Module 3 */}
-                <Route path="/live-projects" element={<LiveProjectsPage />} />
-                <Route path="/colleges" element={<CollegesPage />} />
-                <Route path="/partner" element={<PartnerPage />} />
-                <Route path="/immersion" element={<ImmersionPage />} />
-                <Route path="/impact" element={<ImpactPage />} />
+                      {/* Partnerships, Programs & Impact */}
+                      <Route path="/live-projects" element={<LiveProjectsPage />} />
+                      <Route path="/colleges" element={<CollegesPage />} />
+                      <Route path="/partner" element={<PartnerPage />} />
+                      <Route path="/immersion" element={<ImmersionPage />} />
+                      <Route path="/impact" element={<ImpactPage />} />
 
-                {/* Module 4 & 5 — Live interactup.in Features */}
-                <Route path="/events" element={<EventsPage />} />
-                <Route path="/gallery" element={<GalleryPage />} />
-                <Route path="/announcements" element={<AnnouncementsPage />} />
-                <Route path="/committee" element={<CommitteePage />} />
-                <Route path="/startup" element={<StartupLabPage />} />
-                <Route path="/mind-nutrients" element={<MindNutrientsPage />} />
-                <Route path="/login" element={<Navigate to="/portal" replace />} />
-                <Route path="/portal/*" element={<MemberPortalPage />} />
-                <Route path="/admin/*" element={<AdminConsolePage />} />
+                      {/* Community Hub & Portal */}
+                      <Route path="/events" element={<EventsPage />} />
+                      <Route path="/gallery" element={<GalleryPage />} />
+                      <Route path="/announcements" element={<AnnouncementsPage />} />
+                      <Route path="/committee" element={<CommitteePage />} />
+                      <Route path="/startup" element={<StartupPage />} />
+                      <Route path="/mind-nutrients" element={<MindNutrientsPage />} />
+                      <Route path="/login" element={<LoginPage />} />
+                      <Route path="/portal/*" element={<PortalPage />} />
+                      <Route path="/admin/*" element={<AdminPage />} />
 
-                {/* Fallback */}
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Routes>
-            </AppShell>
-          </BrowserRouter>
-        </PersonaProvider>
-      </ToastProvider>
-    </ThemeProvider>
+                      {/* Fallback */}
+                      <Route path="*" element={<Navigate to="/" replace />} />
+                    </Routes>
+                  </Suspense>
+                </AppShell>
+              </BrowserRouter>
+            </PersonaProvider>
+          </AuthProvider>
+        </ToastProvider>
+      </ThemeProvider>
+    </MotionConfig>
   );
 }

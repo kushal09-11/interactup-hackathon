@@ -1,365 +1,442 @@
+export type EventCategory = 'speaking' | 'debate' | 'global' | 'workshop' | 'startup';
+
 export interface CommunityEvent {
   id: string;
   title: string;
-  tagline: string;
-  date: string;
-  isoDate: string;
-  mode: 'Online Global' | 'Hybrid • New Delhi' | 'Pan-India Campuses';
-  category: 'Competition' | 'Speaking Jam' | 'Immersion' | 'Startup';
-  spots: string;
-  status: 'Open' | 'Filling Fast' | 'Completed';
-  tile: string;
-  icon: string;
-  description: string;
-  ctaUrl: string;
+  category: EventCategory;
+  format: 'Online' | 'New Delhi' | 'Hybrid';
+  dateIso: string; // YYYY-MM-DD
+  startTime: string; // HH:MM (IST)
+  durationMin: number;
+  audience: string;
+  summary: string;
+  status: 'Upcoming' | 'Weekly Recurring' | 'Monthly';
+  registerUrl: string;
+  isSampleSchedule?: boolean;
 }
-
-export const COMMUNITY_EVENTS: CommunityEvent[] = [
-  {
-    id: 'evt-nexus-2026',
-    title: 'InteractUp Nexus National Hackathon',
-    tagline: 'Design, case execution & personal branding sprint',
-    date: 'Jan 18, 2027 • 10:00 AM IST',
-    isoDate: '2027-01-18T10:00:00+05:30',
-    mode: 'Online Global',
-    category: 'Competition',
-    spots: '1,200+ Builders Registered',
-    status: 'Open',
-    tile: '#ff4b3a',
-    icon: '⚡',
-    description:
-      'National-level UI/UX, product strategy, and storytelling sprint judged by founders, designers, and speaking coaches across India.',
-    ctaUrl: 'https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0',
-  },
-  {
-    id: 'evt-strat-x',
-    title: 'STRAT-X Management Simulation',
-    tagline: 'Boardroom pitches, crisis PR & turncoat rounds',
-    date: 'Jan 25, 2027 • 6:00 PM IST',
-    isoDate: '2027-01-25T18:00:00+05:30',
-    mode: 'Pan-India Campuses',
-    category: 'Competition',
-    spots: '42 Teams Left',
-    status: 'Filling Fast',
-    tile: '#c9a7ff',
-    icon: '♟️',
-    description:
-      'Multi-round case league combining mock press conferences, financial tradeoffs, and rapid 90-second executive rebuttals.',
-    ctaUrl: 'https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0',
-  },
-  {
-    id: 'evt-fluency-jam',
-    title: 'Weekend Fluency Micro-Batch #48',
-    tagline: '4-speaker zero-judgement JAM & extempore room',
-    date: 'Dec 21, 2026 • 7:30 PM IST',
-    isoDate: '2026-12-21T19:30:00+05:30',
-    mode: 'Online Global',
-    category: 'Speaking Jam',
-    spots: '16 Micro-Slots Open',
-    status: 'Open',
-    tile: '#3fe0c5',
-    icon: '🎙️',
-    description:
-      'Step out of stage anxiety inside capped 4-person cohorts. Real-time pacing, filler-word tracking & empathetic peer coaching.',
-    ctaUrl: '/speak-booth',
-  },
-  {
-    id: 'evt-delhi-immersion',
-    title: 'New Delhi University Immersion Cohort',
-    tagline: '2–7 day live market challenge & cultural labs',
-    date: 'Feb 12, 2027 • 9:00 AM IST',
-    isoDate: '2027-02-12T09:00:00+05:30',
-    mode: 'Hybrid • New Delhi',
-    category: 'Immersion',
-    spots: '20+ Students / Batch',
-    status: 'Open',
-    tile: '#ffb000',
-    icon: '🏛️',
-    description:
-      'Hands-on field challenges, 10 curated mind games, corporate visits, accommodation, meals & guided Delhi landmarks from ₹3,000/day.',
-    ctaUrl: '/immersion',
-  },
-  {
-    id: 'evt-blueprint-pitch',
-    title: 'Blueprint Syndicate Pitch Night',
-    tagline: 'Test MVPs globally & match with co-founders',
-    date: 'Jan 09, 2027 • 8:00 PM IST',
-    isoDate: '2027-01-09T20:00:00+05:30',
-    mode: 'Online Global',
-    category: 'Startup',
-    spots: '8 Pitch Slots Left',
-    status: 'Filling Fast',
-    tile: '#9ff27a',
-    icon: '🚀',
-    description:
-      'Three-minute lightning pitches followed by brutal-yet-kind feedback from global operators, engineers & student founders.',
-    ctaUrl: '/startup',
-  },
-  {
-    id: 'evt-intl-meet-dec',
-    title: 'InteractUp International Global Meet',
-    tagline: 'Cross-timezone storytelling & networking circle',
-    date: 'Nov 29, 2026 • Completed',
-    isoDate: '2026-11-29T19:00:00+05:30',
-    mode: 'Online Global',
-    category: 'Speaking Jam',
-    spots: '310+ Attendees',
-    status: 'Completed',
-    tile: '#8ad1ff',
-    icon: '🌍',
-    description:
-      'Speakers from India, London, Dubai, Singapore, and Toronto collaborated on impromptu stories and leadership debates.',
-    ctaUrl: '/gallery',
-  },
-];
 
 export interface GalleryItem {
   id: string;
   title: string;
-  category: 'Talks' | 'Battles' | 'Videos' | 'Workshops';
-  campus: string;
-  date: string;
-  tile: string;
-  icon: string;
+  category: 'speaking' | 'immersion' | 'projects' | 'global';
+  location: string;
   caption: string;
-  highlightMetric: string;
+  accent: 'violet' | 'cyan' | 'emerald' | 'amber' | 'rose';
+  icon: string;
+  tag: string;
 }
-
-export const GALLERY_ITEMS: GalleryItem[] = [
-  {
-    id: 'gal-1',
-    title: 'Grand Turncoat Debate Finals',
-    category: 'Battles',
-    campus: 'Delhi NCR Chapter',
-    date: 'Nov 2026',
-    tile: '#ff4b3a',
-    icon: '⚔️',
-    caption: '180 finalists flipped positions mid-sentence every 45 seconds under live audience voting.',
-    highlightMetric: '180 Speakers',
-  },
-  {
-    id: 'gal-2',
-    title: 'Zero-to-Stage Confidence Workshop',
-    category: 'Workshops',
-    campus: 'Mumbai & Pune Hubs',
-    date: 'Oct 2026',
-    tile: '#3fe0c5',
-    icon: '🎤',
-    caption: 'Interactive breathing, voice modulation, and eye-contact drills for first-time speakers.',
-    highlightMetric: '96% Confidence Lift',
-  },
-  {
-    id: 'gal-3',
-    title: 'Founder Fireside: Building from Dorms',
-    category: 'Talks',
-    campus: 'Global Virtual Stage',
-    date: 'Oct 2026',
-    tile: '#c9a7ff',
-    icon: '🔥',
-    caption: 'Unfiltered conversation on MVP testing, pitching investors, and handling failure loudly.',
-    highlightMetric: '420 Live Viewers',
-  },
-  {
-    id: 'gal-4',
-    title: '30-Second Viral Reel Challenge',
-    category: 'Videos',
-    campus: 'Pan-India Online',
-    date: 'Sep 2026',
-    tile: '#ffb000',
-    icon: '🎬',
-    caption: 'Members transformed raw extempore prompts into crisp high-retention LinkedIn & IG reels.',
-    highlightMetric: '2.4M Impressions',
-  },
-  {
-    id: 'gal-5',
-    title: 'Mind Nutrients AI & Valuation Sprint',
-    category: 'Workshops',
-    campus: 'Bengaluru Cohort',
-    date: 'Sep 2026',
-    tile: '#9ff27a',
-    icon: '🧠',
-    caption: 'Six builders decoded DCF models, SaaS unit economics, and agentic AI workflows in 60 minutes.',
-    highlightMetric: '6 Frameworks / Hr',
-  },
-  {
-    id: 'gal-6',
-    title: 'Mock Press Crisis Battle',
-    category: 'Battles',
-    campus: 'Kolkata & Hyderabad',
-    date: 'Aug 2026',
-    tile: '#ff8fd0',
-    icon: '📰',
-    caption: 'Spokespersons defended fictional brand scandals against relentless rapid-fire media questions.',
-    highlightMetric: '24 Teams',
-  },
-  {
-    id: 'gal-7',
-    title: 'Storytelling Under the Spotlight',
-    category: 'Talks',
-    campus: 'New Delhi Immersion',
-    date: 'Aug 2026',
-    tile: '#4aa3ff',
-    icon: '✨',
-    caption: 'Personal transformation narratives delivered by students across Engineering, Law & Arts.',
-    highlightMetric: '65 Stories',
-  },
-  {
-    id: 'gal-8',
-    title: 'Street Pitch Market Challenge',
-    category: 'Videos',
-    campus: 'Connaught Place, Delhi',
-    date: 'Jul 2026',
-    tile: '#ff6a1a',
-    icon: '📹',
-    caption: 'Student teams pitched live product concepts to real shoppers and captured customer validation.',
-    highlightMetric: '300+ Interviews',
-  },
-];
 
 export interface AnnouncementItem {
   id: string;
   title: string;
-  category: 'Batch Slot' | 'City Meetup' | 'Competition' | 'Partnership';
+  category: 'Batch Slot' | 'City Meetup' | 'Live Project' | 'Update';
+  priority: 'high' | 'normal';
   date: string;
-  pinned?: boolean;
   body: string;
-  actionLabel: string;
-  actionUrl: string;
-  accent: 'violet' | 'cyan' | 'emerald' | 'amber' | 'rose';
+  ctaLabel?: string;
+  ctaTo?: string;
 }
-
-export const INITIAL_ANNOUNCEMENTS: AnnouncementItem[] = [
-  {
-    id: 'ann-1',
-    title: 'Fluency Micro-Batch #48 Registrations Live',
-    category: 'Batch Slot',
-    date: 'Dec 18, 2026',
-    pinned: true,
-    body: 'Four weekend rooms (4 speakers per room) are now open. Zero fees, live pacing scorecard & Streak Arena XP credit.',
-    actionLabel: 'Practice in Booth',
-    actionUrl: '/speak-booth',
-    accent: 'cyan',
-  },
-  {
-    id: 'ann-2',
-    title: 'Pan-India Mystery Audit Cohort — 6 Cities Added',
-    category: 'Partnership',
-    date: 'Dec 15, 2026',
-    pinned: true,
-    body: 'We are recruiting vetted student auditors in Jaipur, Chandigarh, Indore, Kochi, Bhubaneswar & Nagpur for Q1 brand drives.',
-    actionLabel: 'Explore Live Projects',
-    actionUrl: '/live-projects',
-    accent: 'emerald',
-  },
-  {
-    id: 'ann-3',
-    title: 'Delhi NCR Coffee & Debate Mixer',
-    category: 'City Meetup',
-    date: 'Dec 12, 2026',
-    body: 'Offline Sunday meetup near Rajiv Chowk for students, founders & working professionals. Bring one bold opinion.',
-    actionLabel: 'Join WhatsApp Group',
-    actionUrl: 'https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0',
-    accent: 'amber',
-  },
-  {
-    id: 'ann-4',
-    title: 'STRAT-X Case Competition Rulebook Released',
-    category: 'Competition',
-    date: 'Dec 08, 2026',
-    body: 'Teams of 2–3 from any college or discipline can register. Finals include live mock press & turncoat defense rounds.',
-    actionLabel: 'View Events',
-    actionUrl: '/events',
-    accent: 'rose',
-  },
-];
 
 export interface CommitteeMember {
   id: string;
   name: string;
   role: string;
-  department: 'Core Leadership' | 'Programs & Speaking' | 'Corporate & Projects' | 'Tech & Growth';
-  tenure: '2025–26' | '2024–25';
-  city: string;
-  highlight: string;
-  tile: string;
+  wing: 'National Core' | 'Speaking & Fluency' | 'Live Projects' | 'International' | 'Tech & Growth';
+  campus: string;
+  term: '2026–27' | '2025–26';
   initials: string;
+  bio: string;
+  isSample?: boolean;
 }
 
-export const COMMITTEE_MEMBERS: CommitteeMember[] = [
-  { id: 'c1', name: 'Aarav Mehta', role: 'Founder & Ecosystem Lead', department: 'Core Leadership', tenure: '2025–26', city: 'New Delhi', highlight: 'Scaled 45+ campus chapters & 6,000+ free speakers.', tile: '#f6d400', initials: 'AM' },
-  { id: 'c2', name: 'Diya Kulkarni', role: 'Head of Global Meets', department: 'Programs & Speaking', tenure: '2025–26', city: 'Mumbai', highlight: 'Hosted 18+ international cross-timezone speaking circles.', tile: '#3fe0c5', initials: 'DK' },
-  { id: 'c3', name: 'Kabir Sharma', role: 'Director of Live Projects', department: 'Corporate & Projects', tenure: '2025–26', city: 'Bengaluru', highlight: 'Led 14 Pan-India mystery, stock & market research audits.', tile: '#9ff27a', initials: 'KS' },
-  { id: 'c4', name: 'Naina Verma', role: 'Mind Nutrients Curator', department: 'Programs & Speaking', tenure: '2025–26', city: 'Pune', highlight: 'Designed 50+ rapid 10-minute AI & valuation sprints.', tile: '#c9a7ff', initials: 'NV' },
-  { id: 'c5', name: 'Rohan Nair', role: 'Head of Product & Tech', department: 'Tech & Growth', tenure: '2025–26', city: 'Kochi', highlight: 'Built 30s Speaker Booth diagnostics & Streak Arena.', tile: '#4aa3ff', initials: 'RN' },
-  { id: 'c6', name: 'Sanya Kapoor', role: 'Partnerships & Immersion Lead', department: 'Corporate & Projects', tenure: '2025–26', city: 'New Delhi', highlight: 'Curated New Delhi University Immersion cohorts.', tile: '#ff4b3a', initials: 'SK' },
-  { id: 'c7', name: 'Vikram Joshi', role: 'Past Chapter President', department: 'Core Leadership', tenure: '2024–25', city: 'Jaipur', highlight: 'Established North-India debate league & mentor ring.', tile: '#ffb000', initials: 'VJ' },
-  { id: 'c8', name: 'Meera Iyer', role: 'Past Fluency Lead', department: 'Programs & Speaking', tenure: '2024–25', city: 'Chennai', highlight: 'Launched the 4-person micro-batch format.', tile: '#ff8fd0', initials: 'MI' },
-];
-
-export interface StartupListing {
+export interface StartupPitch {
   id: string;
   name: string;
+  tagline: string;
   stage: 'Idea' | 'MVP' | 'Early Traction';
   domain: string;
+  lookingFor: string[];
   founder: string;
-  pitch: string;
-  seeking: string;
-  tile: string;
+  campus: string;
+  createdAt: string;
+  isSample?: boolean;
 }
 
-export const INITIAL_STARTUPS: StartupListing[] = [
+export interface MindNutrientTopic {
+  id: string;
+  title: string;
+  pillar: 'AI & Tech' | 'Finance & Valuation' | 'Business Strategy' | 'Product & Growth';
+  durationMin: number;
+  summary: string;
+  takeaway: string;
+}
+
+export interface LeaderboardEntry {
+  id: string;
+  name: string;
+  campus: string;
+  streakRank: string;
+  points: number;
+  sessions: number;
+  isCurrentUser?: boolean;
+}
+
+export const INITIAL_EVENTS: CommunityEvent[] = [
   {
-    id: 'st-1',
-    name: 'PitchPulse AI',
+    id: 'evt-fluency-sat',
+    title: 'Weekend Fluency Micro-Batch (4-Speaker Room)',
+    category: 'speaking',
+    format: 'Online',
+    dateIso: '2026-12-26',
+    startTime: '18:00',
+    durationMin: 60,
+    audience: 'Students & Beginners',
+    summary: 'Small 4-person impromptu speaking room with peer pacing feedback, JAM sprints, and supportive coaching.',
+    status: 'Weekly Recurring',
+    registerUrl: 'https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0',
+    isSampleSchedule: true,
+  },
+  {
+    id: 'evt-turncoat',
+    title: 'Turncoat Debate Arena — Switch Sides Live',
+    category: 'debate',
+    format: 'Online',
+    dateIso: '2026-12-27',
+    startTime: '19:30',
+    durationMin: 75,
+    audience: 'All Streams & Professionals',
+    summary: 'Argue both sides of a sharp contemporary motion on cue. Earns progression on the pause-on-loss Streak Ladder.',
+    status: 'Weekly Recurring',
+    registerUrl: 'https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0',
+    isSampleSchedule: true,
+  },
+  {
+    id: 'evt-intl-meet',
+    title: 'InteractUp International Monthly Global Meet',
+    category: 'global',
+    format: 'Online',
+    dateIso: '2027-01-03',
+    startTime: '17:00',
+    durationMin: 90,
+    audience: 'Global Youth Delegates',
+    summary: 'Cross-border dialogue connecting student delegates and young professionals across time zones.',
+    status: 'Monthly',
+    registerUrl: 'https://chat.whatsapp.com/HrgxdxPQEn9DAlp4PFH6d0',
+    isSampleSchedule: true,
+  },
+  {
+    id: 'evt-mind-nutrients',
+    title: 'Mind Nutrients Sprint: 6 Frameworks in 60 Minutes',
+    category: 'workshop',
+    format: 'Online',
+    dateIso: '2027-01-09',
+    startTime: '11:00',
+    durationMin: 60,
+    audience: 'Invite-Only Peer Circle',
+    summary: 'Six builders each teach one high-density concept across AI tools, financial valuation, or strategy in 10 minutes.',
+    status: 'Upcoming',
+    registerUrl: 'https://forms.gle/HPDf9FKAobU9k91t7',
+    isSampleSchedule: true,
+  },
+  {
+    id: 'evt-startup-pitch',
+    title: 'Startup Launchpad Feedback & MVP Roast',
+    category: 'startup',
+    format: 'Hybrid',
+    dateIso: '2027-01-16',
+    startTime: '16:00',
+    durationMin: 90,
+    audience: 'Founders & Co-Builders',
+    summary: 'Zero-ego pitch night where early-stage founders stress-test MVPs, pricing, and positioning with peers.',
+    status: 'Upcoming',
+    registerUrl: '/startup',
+    isSampleSchedule: true,
+  },
+  {
+    id: 'evt-delhi-immersion',
+    title: 'New Delhi University Immersion Cohort Window',
+    category: 'workshop',
+    format: 'New Delhi',
+    dateIso: '2027-01-24',
+    startTime: '09:00',
+    durationMin: 480,
+    audience: 'Partner Colleges (20+ Students)',
+    summary: 'Customizable 2–7 day experiential learning edition featuring the Real Delhi Market Challenge and 10 mind games.',
+    status: 'Upcoming',
+    registerUrl: '/immersion',
+    isSampleSchedule: true,
+  },
+];
+
+export const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: 'gal-1',
+    title: 'Impromptu Speaking & Stage Confidence',
+    category: 'speaking',
+    location: 'Online & Campus Rooms',
+    caption: '4-person micro-batches where hesitant speakers take their first uninterrupted 30–60 second floor.',
+    accent: 'violet',
+    icon: '🎙️',
+    tag: 'Fluency Sessions',
+  },
+  {
+    id: 'gal-2',
+    title: 'Turncoat & Parliamentary Debates',
+    category: 'speaking',
+    location: 'Pan-India Chapters',
+    caption: 'High-energy debates sharpening structured reasoning, active listening, and calm rebuttal delivery.',
+    accent: 'rose',
+    icon: '⚡',
+    tag: 'Streak Arena',
+  },
+  {
+    id: 'gal-3',
+    title: 'Real Delhi Market Challenge',
+    category: 'immersion',
+    location: 'Connaught Place & NCR',
+    caption: 'University cohorts multiply starting seed capital through live pricing, negotiation, and customer discovery.',
+    accent: 'amber',
+    icon: '🏛️',
+    tag: 'Delhi Immersion',
+  },
+  {
+    id: 'gal-4',
+    title: 'Pan-India Mystery & Stock Audits',
+    category: 'projects',
+    location: '45+ Campus Hubs',
+    caption: 'Multidisciplinary student taskforces executing structured CX, fixed asset, and warehouse inventory audits.',
+    accent: 'emerald',
+    icon: '📊',
+    tag: 'Live Projects',
+  },
+  {
+    id: 'gal-5',
+    title: 'International Youth Roundtables',
+    category: 'global',
+    location: 'Global Online Summits',
+    caption: 'Monthly delegates exchanging perspectives across cultures, careers, and emerging global themes.',
+    accent: 'cyan',
+    icon: '🌍',
+    tag: 'Global Meets',
+  },
+  {
+    id: 'gal-6',
+    title: 'Connect Circle & Social Drives',
+    category: 'immersion',
+    location: 'City Chapters',
+    caption: 'Warm peer check-ins alongside InteractUp Social school mentorship and civic outreach drives.',
+    accent: 'rose',
+    icon: '🤍',
+    tag: 'Community Care',
+  },
+];
+
+export const INITIAL_ANNOUNCEMENTS: AnnouncementItem[] = [
+  {
+    id: 'ann-1',
+    title: 'New Weekend Fluency Batch Slots Open (Zero Fee)',
+    category: 'Batch Slot',
+    priority: 'high',
+    date: 'Dec 2026',
+    body: 'Small 4-speaker cohorts are open for students across Engineering, Medical, Law, Management, Commerce, and Arts.',
+    ctaLabel: 'Find Your Circle',
+    ctaTo: '/find-your-circle',
+  },
+  {
+    id: 'ann-2',
+    title: 'University Immersion Booking Window — Q1 2027 (New Delhi)',
+    category: 'Update',
+    priority: 'high',
+    date: 'Dec 2026',
+    body: 'Partner colleges can reserve customizable 2–7 day cohorts (20+ students) starting from ₹3,000/student/day.',
+    ctaLabel: 'Open Budget Estimator',
+    ctaTo: '/immersion',
+  },
+  {
+    id: 'ann-3',
+    title: 'Pan-India Campus Research & Audit Expression of Interest',
+    category: 'Live Project',
+    priority: 'normal',
+    date: 'Dec 2026',
+    body: 'Vetted student coordinators across Tier-1, Tier-2, and Tier-3 cities can register interest for upcoming corporate sprints.',
+    ctaLabel: 'Explore Live Projects',
+    ctaTo: '/live-projects',
+  },
+  {
+    id: 'ann-4',
+    title: 'Delhi NCR, Mumbai & Bengaluru Chapter Mixers',
+    category: 'City Meetup',
+    priority: 'normal',
+    date: 'Dec 2026',
+    body: 'Informal Connect Circle hangouts and peer networking updates are coordinated through the official WhatsApp community.',
+    ctaLabel: 'View Events',
+    ctaTo: '/events',
+  },
+];
+
+export const COMMITTEE_MEMBERS: CommitteeMember[] = [
+  {
+    id: 'cm-1',
+    name: 'Sample Lead — National Ops',
+    role: 'Ecosystem Coordinator',
+    wing: 'National Core',
+    campus: 'Delhi NCR Hub',
+    term: '2026–27',
+    initials: 'NC',
+    bio: 'Coordinates cross-campus events, national debate calendars, and chapter onboarding workflows.',
+    isSample: true,
+  },
+  {
+    id: 'cm-2',
+    name: 'Sample Lead — Fluency',
+    role: 'Speaking & Debate Head',
+    wing: 'Speaking & Fluency',
+    campus: 'Mumbai Circle',
+    term: '2026–27',
+    initials: 'SF',
+    bio: 'Designs weekly 4-person fluency batch curricula, JAM prompts, and Turncoat adjudication rubrics.',
+    isSample: true,
+  },
+  {
+    id: 'cm-3',
+    name: 'Sample Lead — Audits',
+    role: 'Live Projects Lead',
+    wing: 'Live Projects',
+    campus: 'Bengaluru Hub',
+    term: '2026–27',
+    initials: 'LP',
+    bio: 'Oversees QA standards for Mystery, Fixed Asset, Stock Audits, and campus research execution.',
+    isSample: true,
+  },
+  {
+    id: 'cm-4',
+    name: 'Sample Lead — Global',
+    role: 'International Delegates Chair',
+    wing: 'International',
+    campus: 'Global Online Wing',
+    term: '2026–27',
+    initials: 'IN',
+    bio: 'Hosts monthly cross-border youth roundtables and annual international summit delegations.',
+    isSample: true,
+  },
+  {
+    id: 'cm-5',
+    name: 'Sample Lead — Product',
+    role: 'Tech & Growth Lead',
+    wing: 'Tech & Growth',
+    campus: 'Pune Chapter',
+    term: '2025–26',
+    initials: 'TG',
+    bio: 'Maintains interactive community tools, brand systems, and student builder workflows.',
+    isSample: true,
+  },
+  {
+    id: 'cm-6',
+    name: 'Sample Lead — Chapters',
+    role: 'Campus Partnerships Lead',
+    wing: 'National Core',
+    campus: 'Jaipur / North Hub',
+    term: '2025–26',
+    initials: 'CP',
+    bio: 'Supports partner universities launching official InteractUp chapters and immersion cohorts.',
+    isSample: true,
+  },
+];
+
+export const INITIAL_STARTUPS: StartupPitch[] = [
+  {
+    id: 'stp-1',
+    name: 'PitchDeck Coach (Sample)',
+    tagline: 'Peer-reviewed pitch timing & clarity drills for student founders preparing demo days.',
     stage: 'MVP',
-    domain: 'EdTech / Voice',
-    founder: 'Karan & Team',
-    pitch: 'Instant body-language & cadence coaching for college placement mock interviews.',
-    seeking: 'Growth Marketer & Campus Pilots',
-    tile: '#3fe0c5',
+    domain: 'EdTech',
+    lookingFor: ['Frontend Builder', 'Growth Lead'],
+    founder: 'Sample Founder A',
+    campus: 'Delhi NCR',
+    createdAt: '2026-12-10',
+    isSample: true,
   },
   {
-    id: 'st-2',
-    name: 'AuditMesh',
+    id: 'stp-2',
+    name: 'CampusShelf (Sample)',
+    tagline: 'Hyperlocal textbook, lab-kit, and study-note exchange built across university hostels.',
     stage: 'Early Traction',
-    domain: 'B2B Ops',
-    founder: 'Tanvi S.',
-    pitch: 'Verified student auditor network helping retail brands complete 48-hour shelf checks Pan-India.',
-    seeking: 'Enterprise Sales Partner',
-    tile: '#9ff27a',
+    domain: 'Marketplace',
+    lookingFor: ['Campus Ambassadors', 'Product Designer'],
+    founder: 'Sample Founder B',
+    campus: 'Bengaluru',
+    createdAt: '2026-12-12',
+    isSample: true,
   },
   {
-    id: 'st-3',
-    name: 'DeckDrop',
+    id: 'stp-3',
+    name: 'MicroAudit Flow (Sample)',
+    tagline: 'Mobile checklist workflow helping small retail chains organize branch CX audits.',
     stage: 'Idea',
-    domain: 'Creator Tools',
-    founder: 'Siddharth R.',
-    pitch: 'Turns 60-second voice notes into carousel-ready LinkedIn posts and pitch slides.',
-    seeking: 'Frontend Engineer Co-founder',
-    tile: '#c9a7ff',
+    domain: 'SaaS / Ops',
+    lookingFor: ['Technical Co-Founder', 'Ops Partner'],
+    founder: 'Sample Founder C',
+    campus: 'Mumbai',
+    createdAt: '2026-12-15',
+    isSample: true,
   },
 ];
 
-export const MIND_NUTRIENT_SPRINTS = [
-  { id: 'mn-1', week: 'Week 49', topic: 'Unit Economics & SaaS Valuation Basics', host: 'Finance Circle', level: 'Intermediate', day: 'Sat • 8:00 PM IST', tile: '#ffb000' },
-  { id: 'mn-2', week: 'Week 50', topic: 'Agentic AI Workflows for Non-Coders', host: 'Tech & AI Pod', level: 'All Levels', day: 'Sat • 8:00 PM IST', tile: '#3fe0c5' },
-  { id: 'mn-3', week: 'Week 51', topic: 'Pricing Psychology & GTM Playbooks', host: 'Strategy Pod', level: 'Intermediate', day: 'Sat • 8:00 PM IST', tile: '#ff4b3a' },
-  { id: 'mn-4', week: 'Week 52', topic: 'Personal Investing: Index, Bonds & Risk', host: 'Wealth Circle', level: 'Beginner', day: 'Sat • 8:00 PM IST', tile: '#9ff27a' },
-  { id: 'mn-5', week: 'Week 53', topic: 'B2B Cold Outreach That Actually Converts', host: 'Founder Pod', level: 'All Levels', day: 'Sat • 8:00 PM IST', tile: '#c9a7ff' },
-  { id: 'mn-6', week: 'Week 54', topic: 'Executive Storytelling with Data Charts', host: 'Speaking Pod', level: 'All Levels', day: 'Sat • 8:00 PM IST', tile: '#8ad1ff' },
+export const MIND_NUTRIENT_TOPICS: MindNutrientTopic[] = [
+  {
+    id: 'mn-1',
+    title: 'Unit Economics & DCF Intuition in 10 Minutes',
+    pillar: 'Finance & Valuation',
+    durationMin: 10,
+    summary: 'Break down LTV/CAC, gross margins, and discounted cash flow assumptions without spreadsheet overload.',
+    takeaway: 'Ask whether growth compounds cash flow or just subsidies.',
+  },
+  {
+    id: 'mn-2',
+    title: 'Applied AI Workflows for Students & Operators',
+    pillar: 'AI & Tech',
+    durationMin: 10,
+    summary: 'Practical prompt evaluation, automation habits, and separating hype from durable tooling.',
+    takeaway: 'Automate repeatable prep; keep human judgment in the loop.',
+  },
+  {
+    id: 'mn-3',
+    title: 'First-Principles Strategy & Moat Teardowns',
+    pillar: 'Business Strategy',
+    durationMin: 10,
+    summary: 'Analyze how real brands win switching costs, distribution loops, and pricing power.',
+    takeaway: 'Distribution often beats product feature count in early markets.',
+  },
+  {
+    id: 'mn-4',
+    title: 'Rapid Hypothesis Testing for New MVPs',
+    pillar: 'Product & Growth',
+    durationMin: 10,
+    summary: 'Design 48-hour validation experiments before writing production code or spending ad budget.',
+    takeaway: 'Measure real behavior and commitments, not polite compliments.',
+  },
+  {
+    id: 'mn-5',
+    title: 'Structured Pyramid Principle Communication',
+    pillar: 'Business Strategy',
+    durationMin: 10,
+    summary: 'Lead with the answer, stack 3 supporting pillars, and trim filler words under pressure.',
+    takeaway: 'Executive clarity respects the listener’s time.',
+  },
+  {
+    id: 'mn-6',
+    title: 'Personal Finance Foundations for Early Careers',
+    pillar: 'Finance & Valuation',
+    durationMin: 10,
+    summary: 'Emergency buffers, compounding timelines, and risk discipline for students and new grads.',
+    takeaway: 'Habit consistency outweighs timing attempts.',
+  },
 ];
 
-export const LEADERBOARD_ENTRIES = [
-  { rank: 1, name: 'Ananya Rao', campus: 'SRCC Delhi', tier: 'Gold 1', streak: 19, xp: 4820 },
-  { rank: 2, name: 'Pranav Kulkarni', campus: 'COEP Pune', tier: 'Gold 2', streak: 16, xp: 4410 },
-  { rank: 3, name: 'Riya Chatterjee', campus: 'Jadavpur Univ', tier: 'Gold 3', streak: 14, xp: 3980 },
-  { rank: 4, name: 'Devansh Patel', campus: 'Nirma Univ', tier: 'Silver 1', streak: 11, xp: 3540 },
-  { rank: 5, name: 'Zoya Khan', campus: 'Christ Bengaluru', tier: 'Silver 1', streak: 9, xp: 3190 },
-];
-
-export const CAREER_VAULT_RESOURCES = [
-  { id: 'cv-1', title: '30-Second Impromptu Answer Frameworks (PREP, STAR, Past-Present-Future)', category: 'Speaking', readTime: '4 min' },
-  { id: 'cv-2', title: 'Cold DM & Referral Scripts That Get 40%+ Replies on LinkedIn', category: 'Career', readTime: '5 min' },
-  { id: 'cv-3', title: 'Mystery & Retail Audit Field Execution Checklist (Pan-India SOP)', category: 'Live Projects', readTime: '6 min' },
-  { id: 'cv-4', title: 'AI Prompt Library for Case Competitions & Market Sizing', category: 'AI & Tools', readTime: '7 min' },
+export const SAMPLE_LEADERBOARD: LeaderboardEntry[] = [
+  { id: 'lb-1', name: 'Aarav Mehta (Sample)', campus: 'Delhi NCR', streakRank: 'Gold 1', points: 1420, sessions: 18 },
+  { id: 'lb-2', name: 'Ananya Sharma (Sample)', campus: 'Mumbai', streakRank: 'Silver 1', points: 1180, sessions: 15 },
+  { id: 'lb-3', name: 'Ishita Nair (Sample)', campus: 'Pune', streakRank: 'Silver 1', points: 1040, sessions: 13 },
+  { id: 'lb-4', name: 'Rohan Verma (Sample)', campus: 'Bengaluru', streakRank: 'Silver 2', points: 890, sessions: 11 },
+  { id: 'lb-5', name: 'Kabir Malhotra (Sample)', campus: 'Kolkata', streakRank: 'Bronze 1', points: 720, sessions: 9 },
 ];
