@@ -1,51 +1,74 @@
 :root {
-  --font-heading: 'Montserrat', sans-serif;
-  --font-display: 'Space Grotesk', 'Montserrat', sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter Tight', 'Space Grotesk', ui-sans-serif, sans-serif;
+  --font-body: 'Inter Tight', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-script: 'Caveat', 'Segoe Script', 'Brush Script MT', cursive;
 
-  /* Light Theme (Clean Daylight) */
-  --bg-page: #f8fafc;
-  --bg-elevated: #ffffff;
-  --bg-glass: rgba(255, 255, 255, 0.78);
-  --bg-subtle: #f1f5f9;
-  --border-subtle: rgba(15, 23, 42, 0.1);
-  --border-strong: rgba(15, 23, 42, 0.22);
+  /* Molten Ink Default Theme — Hot Yellow & Obsidian Ink */
+  --molten-yellow: #f6d400;
+  --molten-ink: #0d0d0d;
+  --molten-navy: #0a2bd8;
+  --molten-navy-deep: #050d26;
+  --molten-coral: #ff4b3a;
+  --molten-lime: #9ff27a;
+  --molten-orange: #ff6a1a;
+  --molten-lilac: #c9a7ff;
+  --molten-sky: #4aa3ff;
+  --molten-mint: #3fe0c5;
+  --molten-pink: #ff8fd0;
 
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
+  --bg-page: #f6d400;
+  --bg-elevated: #fff7b8;
+  --bg-glass: rgba(255, 248, 196, 0.86);
+  --bg-subtle: rgba(13, 13, 13, 0.08);
+  --border-subtle: rgba(13, 13, 13, 0.22);
+  --border-strong: rgba(13, 13, 13, 0.88);
+  --ink-border: #0d0d0d;
+  --ink-shadow: #0d0d0d;
 
-  --neon-violet: #6d28d9;
-  --neon-cyan: #0891b2;
-  --neon-emerald: #059669;
-  --neon-amber: #d97706;
-  --neon-rose: #e11d48;
+  --text-primary: #0d0d0d;
+  --text-secondary: #222220;
+  --text-muted: #45443a;
 
-  --glow-violet: rgba(109, 40, 217, 0.18);
-  --glow-cyan: rgba(8, 145, 178, 0.18);
-  --card-shadow: 0 20px 45px -18px rgba(15, 23, 42, 0.12);
+  --accent-bg: #0d0d0d;
+  --accent-fg: #f6d400;
+
+  --neon-violet: #4c1d95;
+  --neon-cyan: #0e7490;
+  --neon-emerald: #047857;
+  --neon-amber: #b45309;
+  --neon-rose: #be123c;
+
+  --glow-violet: rgba(255, 75, 58, 0.12);
+  --glow-cyan: rgba(10, 43, 216, 0.09);
+  --card-shadow: 6px 6px 0px rgba(13, 13, 13, 0.92);
 }
 
 html.dark {
-  /* Midnight Neon Theme (#0F172A Base) */
-  --bg-page: #0f172a;
-  --bg-elevated: #111c36;
-  --bg-glass: rgba(15, 23, 42, 0.72);
-  --bg-subtle: rgba(30, 41, 59, 0.65);
-  --border-subtle: rgba(148, 163, 184, 0.16);
-  --border-strong: rgba(148, 163, 184, 0.34);
+  /* Molten Ink Obsidian Theme — Deep Black & Hot Yellow */
+  --bg-page: #0d0d0d;
+  --bg-elevated: #171715;
+  --bg-glass: rgba(23, 23, 21, 0.88);
+  --bg-subtle: rgba(246, 212, 0, 0.1);
+  --border-subtle: rgba(246, 212, 0, 0.24);
+  --border-strong: rgba(246, 212, 0, 0.82);
+  --ink-border: #f6d400;
+  --ink-shadow: rgba(246, 212, 0, 0.85);
 
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --text-primary: #f6d400;
+  --text-secondary: #f1ecd0;
+  --text-muted: #b8b08a;
 
-  --neon-violet: #8b5cf6;
-  --neon-cyan: #22d3ee;
-  --neon-emerald: #34d399;
-  --neon-amber: #fbbf24;
-  --neon-rose: #fb7185;
+  --accent-bg: #f6d400;
+  --accent-fg: #0d0d0d;
 
-  --glow-violet: rgba(139, 92, 246, 0.28);
-  --glow-cyan: rgba(34, 211, 238, 0.25);
-  --card-shadow: 0 24px 60px -15px rgba(2, 6, 23, 0.65);
+  --neon-violet: #c9a7ff;
+  --neon-cyan: #3fe0c5;
+  --neon-emerald: #9ff27a;
+  --neon-amber: #f6d400;
+  --neon-rose: #ff8fd0;
+
+  --glow-violet: rgba(246, 212, 0, 0.1);
+  --glow-cyan: rgba(63, 224, 197, 0.09);
+  --card-shadow: 6px 6px 0px rgba(246, 212, 0, 0.25);
 }

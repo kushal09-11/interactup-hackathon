@@ -82,7 +82,7 @@ export function InitiativesSection({
                 <Tilt3DCard
                   glowColor={ACCENT_GLOW[item.accent]}
                   className={`h-full p-5 sm:p-6 flex flex-col justify-between transition-colors ${
-                    isExpanded ? 'ring-2 ring-cyan-400/60' : ''
+                    isExpanded ? 'ring-2 ring-[var(--ink-border)]' : ''
                   }`}
                 >
                   <div className="space-y-3.5">
@@ -162,7 +162,7 @@ export function InitiativesSection({
                     {isInternal ? (
                       <Link
                         to={item.applyUrl}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-violet-500/15 border border-violet-500/35 text-xs font-bold text-violet-400 hover:bg-violet-500/25 transition-colors"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[var(--accent-bg)] text-[var(--accent-fg)] border-[1.5px] border-[var(--ink-border)] text-[11px] font-bold uppercase tracking-wider hover:-translate-y-0.5 transition-all"
                       >
                         Explore <ArrowUpRight className="w-3.5 h-3.5" />
                       </Link>
@@ -171,7 +171,7 @@ export function InitiativesSection({
                         href={item.applyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs font-bold text-emerald-400 hover:bg-emerald-500/25 transition-colors"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#9ff27a] text-[#0d0d0d] border-[1.5px] border-[#0d0d0d] text-[11px] font-bold uppercase tracking-wider hover:-translate-y-0.5 transition-all"
                       >
                         Join / Apply <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>

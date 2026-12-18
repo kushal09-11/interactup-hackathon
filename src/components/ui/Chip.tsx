@@ -15,10 +15,10 @@ export function Chip({
   return (
     <Tag
       {...(onClick ? { type: 'button' as const, onClick } : {})}
-      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.09em] transition-all border-[1.5px] ${
         active
-          ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white border-transparent shadow-md shadow-violet-500/25'
-          : 'bg-[var(--bg-glass)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-violet-400/50 hover:text-[var(--text-primary)]'
+          ? 'bg-[var(--accent-bg)] text-[var(--accent-fg)] border-[var(--ink-border)] shadow-[2px_2px_0px_var(--ink-shadow)]'
+          : 'bg-transparent text-[var(--text-primary)] border-[var(--ink-border)]/70 hover:bg-[var(--accent-bg)] hover:text-[var(--accent-fg)] hover:border-[var(--ink-border)]'
       } ${onClick ? 'cursor-pointer' : ''} ${className}`}
     >
       {children}

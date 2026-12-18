@@ -23,8 +23,15 @@ import { PartnerPage } from './pages/PartnerPage';
 import { ImmersionPage } from './pages/ImmersionPage';
 import { ImpactPage } from './pages/ImpactPage';
 
-// Member 2 (Friend) Module 4 & 5 Handoff Stubs
-import { ModuleHandoffPage } from './pages/ModuleHandoffPage';
+// Module 4 & 5: Complete interactup.in Community Hub, Portal & Admin
+import { EventsPage } from './pages/EventsPage';
+import { GalleryPage } from './pages/GalleryPage';
+import { AnnouncementsPage } from './pages/AnnouncementsPage';
+import { CommitteePage } from './pages/CommitteePage';
+import { StartupLabPage } from './pages/StartupLabPage';
+import { MindNutrientsPage } from './pages/MindNutrientsPage';
+import { MemberPortalPage } from './pages/MemberPortalPage';
+import { AdminConsolePage } from './pages/AdminConsolePage';
 
 export default function App() {
   return (
@@ -55,16 +62,16 @@ export default function App() {
                 <Route path="/immersion" element={<ImmersionPage />} />
                 <Route path="/impact" element={<ImpactPage />} />
 
-                {/* Module 4 & 5 Stubs (Member 2 Scope) */}
-                <Route path="/events" element={<ModuleHandoffPage routePath="/events" />} />
-                <Route path="/gallery" element={<ModuleHandoffPage routePath="/gallery" />} />
-                <Route path="/announcements" element={<ModuleHandoffPage routePath="/announcements" />} />
-                <Route path="/committee" element={<ModuleHandoffPage routePath="/committee" />} />
-                <Route path="/startup" element={<ModuleHandoffPage routePath="/startup" />} />
-                <Route path="/mind-nutrients" element={<ModuleHandoffPage routePath="/mind-nutrients" />} />
-                <Route path="/login" element={<ModuleHandoffPage routePath="/portal" />} />
-                <Route path="/portal/*" element={<ModuleHandoffPage routePath="/portal" />} />
-                <Route path="/admin/*" element={<ModuleHandoffPage routePath="/admin" />} />
+                {/* Module 4 & 5 — Live interactup.in Features */}
+                <Route path="/events" element={<EventsPage />} />
+                <Route path="/gallery" element={<GalleryPage />} />
+                <Route path="/announcements" element={<AnnouncementsPage />} />
+                <Route path="/committee" element={<CommitteePage />} />
+                <Route path="/startup" element={<StartupLabPage />} />
+                <Route path="/mind-nutrients" element={<MindNutrientsPage />} />
+                <Route path="/login" element={<Navigate to="/portal" replace />} />
+                <Route path="/portal/*" element={<MemberPortalPage />} />
+                <Route path="/admin/*" element={<AdminConsolePage />} />
 
                 {/* Fallback */}
                 <Route path="*" element={<Navigate to="/" replace />} />

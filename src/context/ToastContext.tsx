@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Info, AlertTriangle, X } from 'lucide-react';
 
-type ToastVariant = 'success' | 'info' | 'warning';
+type ToastVariant = 'success' | 'info' | 'warning' | 'error';
 
 interface ToastItem {
   id: string;
@@ -13,6 +13,8 @@ interface ToastItem {
 
 interface ToastContextValue {
   showToast: (title: string, description?: string, variant?: ToastVariant) => void;
+  /** Compatibility helper for feature pages that only have one message string. */
+  pushToast: (message: string, variant?: ToastVariant) => void;
 }
 
 const ToastContext = createContext<ToastContextValue | undefined>(undefined);
@@ -33,8 +35,15 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     [dismiss]
   );
 
+  const pushToast = useCallback(
+    (message: string, variant: ToastVariant = 'info') => {
+      showToast(message, undefined, variant);
+    },
+    [showToast]
+  );
+
   return (
-    <ToastContext.Provider value={{ showToast }}>
+    <ToastContext.Provider value={{ showToast, pushToast }}>
       {children}
       <div
         aria-live="polite"
@@ -53,6 +62,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 {toast.variant === 'success' && <CheckCircle2 className="w-5 h-5 text-emerald-400" />}
                 {toast.variant === 'info' && <Info className="w-5 h-5 text-cyan-400" />}
                 {toast.variant === 'warning' && <AlertTriangle className="w-5 h-5 text-amber-400" />}
+                {toast.variant === 'error' && <AlertTriangle className="w-5 h-5 text-rose-400" />}
               </span>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold text-[var(--text-primary)]">{toast.title}</p>

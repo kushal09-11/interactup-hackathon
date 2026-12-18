@@ -65,7 +65,7 @@ export function FaqSection({ compactHeader = false }: { compactHeader?: boolean 
       </div>
 
       {/* Connect Banner */}
-      <Card className="max-w-4xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-5 bg-gradient-to-r from-violet-600/15 via-cyan-500/10 to-emerald-500/15">
+      <Card className="max-w-4xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
         <div>
           <h3 className="text-lg font-bold text-[var(--text-primary)]">Connect With InteractUp</h3>
           <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1">

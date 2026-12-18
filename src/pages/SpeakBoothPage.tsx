@@ -529,7 +529,7 @@ export function SpeakBoothPage() {
               </span>
             </div>
 
-            <div className="px-3.5 py-1.5 rounded-xl bg-slate-950/70 border border-cyan-500/30 font-display font-black text-xl text-cyan-400">
+            <div className="px-3.5 py-1.5 rounded-xl bg-[#0d0d0d] border-[1.5px] border-[var(--ink-border)] font-display font-black text-xl text-[#f6d400] shadow-[2px_2px_0px_var(--ink-shadow)]">
               {status === 'countdown' ? `${countdown}s` : `${secondsLeft}s`}
             </div>
           </div>

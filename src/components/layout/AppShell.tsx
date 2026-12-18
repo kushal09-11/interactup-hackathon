@@ -16,6 +16,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { EXTERNAL_LINKS } from '../../data/home';
 import { MEMBER1_NAV_GROUPS, MEMBER2_STUB_ROUTES } from '../../data/navigation';
 import { ScrollProgress } from '../ui';
+import { MoltenLoader } from '../motion/MoltenInk';
 import { CommandPalette } from './CommandPalette';
 import { TeamLoginModal } from './TeamLoginModal';
 import { Footer } from './Footer';
@@ -47,36 +48,53 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col neon-grid-bg">
+      <MoltenLoader isDark={isDark} />
       <ScrollProgress />
 
-      {/* Top Glass Header */}
-      <header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-xl no-print">
+      {/* Top Molten Ink Editorial Header */}
+      <header
+        className="sticky top-0 z-50 border-b-[1.5px] border-[var(--ink-border)] backdrop-blur-md no-print transition-colors duration-200"
+        style={{ backgroundColor: isDark ? 'rgba(13,13,13,0.9)' : 'rgba(246,212,0,0.9)' }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-          {/* Brand */}
-          <Link to="/" className="flex items-center gap-2.5 shrink-0">
+          {/* Brand + Molten X-Mark */}
+          <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
+            <svg
+              className="w-5 h-5 text-[var(--text-primary)] transition-transform duration-300 group-hover:rotate-90"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <g fill="currentColor">
+                <circle cx="12" cy="12" r="3.2" />
+                <circle cx="5" cy="5" r="2.8" />
+                <circle cx="19" cy="5" r="2.8" />
+                <circle cx="5" cy="19" r="2.8" />
+                <circle cx="19" cy="19" r="2.8" />
+              </g>
+            </svg>
             <img
               src="/assets/images/logo.png"
               alt="InteractUp"
-              className="w-9 h-9 rounded-xl object-contain bg-slate-900/90 p-1 border border-white/15"
+              className="w-8 h-8 rounded-lg object-contain bg-[#0d0d0d] p-1 border-[1.5px] border-[var(--ink-border)]"
             />
             <div className="leading-none">
-              <span className="font-heading font-black text-base sm:text-lg tracking-tight text-[var(--text-primary)]">
-                INTERACT<span className="text-cyan-400">UP</span>
+              <span className="font-heading font-black text-base sm:text-lg tracking-[-0.04em] text-[var(--text-primary)]">
+                Interact<span className="font-script text-xl sm:text-2xl font-bold ml-0.5">Up</span>
               </span>
-              <span className="block text-[9px] font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+              <span className="block text-[8px] font-bold uppercase tracking-[0.2em] text-[var(--text-primary)]/70">
                 Global Ecosystem
               </span>
             </div>
           </Link>
 
-          {/* Desktop Grouped Navigation (replaces cluttered 11-link navbar) */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+          {/* Desktop Pill Navigation */}
+          <nav className="hidden lg:flex items-center gap-1.5" aria-label="Main Navigation">
             <Link
               to="/"
-              className={`px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
+              className={`mit-pill inline-flex items-center ${
                 location.pathname === '/'
-                  ? 'bg-violet-500/15 text-violet-400'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
+                  ? 'bg-[var(--accent-bg)] !text-[var(--accent-fg)]'
+                  : ''
               }`}
             >
               Home
@@ -92,10 +110,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={() => setOpenDropdown((p) => (p === group.title ? null : group.title))}
-                  className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer"
+                  className="mit-pill inline-flex items-center gap-1 cursor-pointer"
                 >
                   <span>{group.title}</span>
-                  <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+                  <ChevronDown className="w-3 h-3 opacity-80" />
                 </button>
 
                 <AnimatePresence>
@@ -104,29 +122,39 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       initial={{ opacity: 0, y: 8, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                      transition={{ duration: 0.15 }}
-                      className="absolute left-0 top-full pt-2 w-72 z-50"
+                      transition={{ duration: 0.14 }}
+                      className="absolute left-0 top-full pt-2.5 w-72 z-50"
                     >
-                      <div className="glass-panel rounded-2xl p-2 shadow-2xl space-y-1">
+                      <div className="glass-panel rounded-2xl p-2 space-y-1">
                         {group.items.map((item) => {
                           const active = location.pathname === item.to;
                           return (
                             <Link
                               key={item.to}
                               to={item.to}
-                              className={`block p-2.5 rounded-xl transition-colors ${
+                              className={`block p-2.5 rounded-xl transition-colors border-[1.5px] ${
                                 active
-                                  ? 'bg-violet-500/20 text-[var(--text-primary)]'
-                                  : 'hover:bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
+                                  ? 'bg-[var(--accent-bg)] text-[var(--accent-fg)] border-[var(--ink-border)]'
+                                  : 'border-transparent hover:border-[var(--ink-border)] hover:bg-[var(--bg-subtle)] text-[var(--text-primary)]'
                               }`}
                             >
-                              <div className="flex items-center justify-between">
-                                <span className="text-xs font-bold text-[var(--text-primary)]">{item.label}</span>
-                                <span className="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-400 font-semibold">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-xs font-extrabold">{item.label}</span>
+                                <span
+                                  className={`text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider border border-[var(--ink-border)] ${
+                                    active
+                                      ? 'bg-[#f6d400] text-[#0d0d0d]'
+                                      : 'bg-[#3fe0c5] text-[#0d0d0d]'
+                                  }`}
+                                >
                                   {item.module}
                                 </span>
                               </div>
-                              <p className="text-[11px] text-[var(--text-muted)] mt-0.5 line-clamp-1">
+                              <p
+                                className={`text-[11px] mt-0.5 line-clamp-1 ${
+                                  active ? 'opacity-80' : 'text-[var(--text-muted)]'
+                                }`}
+                              >
                                 {item.description}
                               </p>
                             </Link>
@@ -141,13 +169,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
             <Link
               to="/immersion"
-              className={`px-3 py-2 rounded-xl text-xs font-semibold transition-colors inline-flex items-center gap-1.5 ${
+              className={`mit-pill inline-flex items-center gap-1 ${
                 location.pathname === '/immersion'
-                  ? 'bg-amber-500/20 text-amber-400'
-                  : 'text-[var(--text-secondary)] hover:text-amber-400 hover:bg-[var(--bg-subtle)]'
+                  ? 'bg-[#ff4b3a] !text-white !border-[#0d0d0d]'
+                  : ''
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <Sparkles className="w-3 h-3" />
               Immersion
             </Link>
           </nav>
@@ -158,35 +186,39 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
-              className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-violet-400/50 transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border-[1.5px] border-[var(--ink-border)] text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-primary)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-fg)] transition-colors cursor-pointer"
               title="Open Quick Search (Ctrl+K)"
             >
-              <Search className="w-3.5 h-3.5 text-cyan-400" />
+              <Search className="w-3.5 h-3.5" />
               <span className="hidden md:inline">Search</span>
-              <kbd className="px-1.5 py-0.5 text-[10px] rounded bg-[var(--bg-elevated)] border border-[var(--border-subtle)]">
-                Ctrl K
+              <kbd className="hidden xl:inline px-1.5 py-0.5 text-[9px] rounded bg-[var(--bg-subtle)] border border-current/30">
+                ⌘K
               </kbd>
             </button>
 
-            {/* Theme Toggle */}
+            {/* Theme Toggle: Molten Yellow <-> Obsidian Ink */}
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={isDark ? 'Switch to Clean Light Theme' : 'Switch to Midnight Neon Theme'}
-              title={isDark ? 'Midnight Neon Active — Switch to Light' : 'Clean Light Active — Switch to Midnight Neon'}
-              className="p-2 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-cyan-400 hover:border-cyan-400/50 transition-colors cursor-pointer"
+              aria-label={isDark ? 'Switch to Molten Yellow Theme' : 'Switch to Obsidian Ink Theme'}
+              title={
+                isDark
+                  ? 'Obsidian Ink Active — Switch to Hot Yellow'
+                  : 'Hot Yellow Active — Switch to Obsidian Ink'
+              }
+              className="p-2 rounded-full border-[1.5px] border-[var(--ink-border)] text-[var(--text-primary)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-fg)] transition-colors cursor-pointer"
             >
-              {isDark ? <Moon className="w-4 h-4 text-cyan-400" /> : <Sun className="w-4 h-4 text-amber-500" />}
+              {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
             </button>
 
-            {/* Team Login Entry (Member B Handoff) */}
+            {/* Team Login Entry */}
             <button
               type="button"
               onClick={() => setTeamModalOpen(true)}
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-violet-400/50 transition-colors cursor-pointer"
+              className="hidden md:inline-flex items-center gap-1.5 mit-pill cursor-pointer"
             >
-              <Users className="w-3.5 h-3.5 text-violet-400" />
-              Team Login
+              <Users className="w-3 h-3" />
+              Login
             </button>
 
             {/* Join WhatsApp CTA */}
@@ -194,7 +226,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               href={EXTERNAL_LINKS.whatsappCommunity}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 text-xs font-bold shadow-md shadow-emerald-500/20 hover:brightness-110 transition-all"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--accent-bg)] text-[var(--accent-fg)] border-[1.5px] border-[var(--ink-border)] text-[10px] font-bold uppercase tracking-[0.14em] shadow-[2px_2px_0px_var(--ink-shadow)] hover:-translate-y-0.5 transition-all"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               Join Free
@@ -204,10 +236,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((p) => !p)}
-              className="lg:hidden p-2 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-[var(--text-primary)] cursor-pointer"
+              className="lg:hidden p-2 rounded-full border-[1.5px] border-[var(--ink-border)] text-[var(--text-primary)] cursor-pointer"
               aria-label="Toggle Menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
@@ -219,7 +251,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="lg:hidden overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
+              className="lg:hidden overflow-hidden border-t-[1.5px] border-[var(--ink-border)] bg-[var(--bg-elevated)]"
             >
               <div className="p-4 space-y-5 max-h-[78vh] overflow-y-auto">
                 <button
@@ -228,15 +260,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     setMobileMenuOpen(false);
                     setPaletteOpen(true);
                   }}
-                  className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-xs text-[var(--text-muted)]"
+                  className="w-full flex items-center gap-2 px-4 py-2.5 rounded-full border-[1.5px] border-[var(--ink-border)] text-xs font-bold text-[var(--text-primary)]"
                 >
-                  <Search className="w-4 h-4 text-cyan-400" />
+                  <Search className="w-4 h-4" />
                   Quick search pages &amp; 13 initiatives...
                 </button>
 
                 {MEMBER1_NAV_GROUPS.map((group) => (
                   <div key={group.title} className="space-y-1.5">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] px-1">
+                    <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[var(--text-muted)] px-1">
                       {group.title}
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -244,10 +276,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         <Link
                           key={item.to}
                           to={item.to}
-                          className="px-3 py-2 rounded-xl bg-[var(--bg-subtle)]/70 text-xs font-semibold text-[var(--text-primary)] flex items-center justify-between"
+                          className="px-3.5 py-2.5 rounded-xl border-[1.5px] border-[var(--ink-border)]/40 bg-[var(--bg-page)]/40 text-xs font-bold text-[var(--text-primary)] flex items-center justify-between"
                         >
                           <span>{item.label}</span>
-                          <span className="text-[10px] text-cyan-400">{item.module}</span>
+                          <span className="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#3fe0c5] text-[#0d0d0d]">
+                            {item.module}
+                          </span>
                         </Link>
                       ))}
                     </div>
@@ -255,7 +289,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 ))}
 
                 <div className="space-y-1.5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)] px-1">
+                  <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[var(--text-muted)] px-1">
                     Member 2 Scope (M4 &amp; M5 Stubs)
                   </p>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -263,7 +297,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       <Link
                         key={item.to}
                         to={item.to}
-                        className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] text-xs text-[var(--text-muted)]"
+                        className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-muted)]"
                       >
                         {item.label}
                       </Link>
@@ -278,7 +312,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       setMobileMenuOpen(false);
                       setTeamModalOpen(true);
                     }}
-                    className="flex-1 py-2.5 rounded-xl bg-[var(--bg-subtle)] text-xs font-semibold text-[var(--text-primary)]"
+                    className="flex-1 py-2.5 rounded-full border-[1.5px] border-[var(--ink-border)] text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]"
                   >
                     Team Login
                   </button>
@@ -286,7 +320,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     href={EXTERNAL_LINKS.whatsappCommunity}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-2.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold text-center"
+                    className="flex-1 py-2.5 rounded-full bg-[var(--accent-bg)] text-[var(--accent-fg)] border-[1.5px] border-[var(--ink-border)] text-xs font-bold uppercase tracking-wider text-center"
                   >
                     Join WhatsApp
                   </a>

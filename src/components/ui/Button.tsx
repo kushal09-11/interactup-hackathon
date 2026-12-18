@@ -33,15 +33,15 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink | ButtonAsAnchor;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-gradient-to-r from-violet-600 via-purple-600 to-cyan-500 text-white shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 hover:brightness-110 border border-white/10',
+    'bg-[var(--accent-bg)] text-[var(--accent-fg)] border-[1.5px] border-[var(--ink-border)] shadow-[3px_3px_0px_var(--ink-shadow)] hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_var(--ink-shadow)]',
   secondary:
-    'bg-emerald-500/15 text-emerald-400 border border-emerald-500/35 hover:bg-emerald-500/25 dark:text-emerald-300',
+    'bg-[#9ff27a] text-[#0d0d0d] border-[1.5px] border-[#0d0d0d] shadow-[3px_3px_0px_#0d0d0d] hover:-translate-y-0.5 hover:bg-[#b5f896]',
   outline:
-    'bg-[var(--bg-glass)] text-[var(--text-primary)] border border-[var(--border-strong)] hover:border-violet-400/70 hover:bg-violet-500/10',
+    'bg-transparent text-[var(--text-primary)] border-[1.5px] border-[var(--ink-border)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-fg)]',
   ghost:
     'bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]',
   neon:
-    'bg-cyan-400 text-slate-950 font-bold shadow-lg shadow-cyan-400/30 hover:bg-cyan-300',
+    'bg-[#ff4b3a] text-white border-[1.5px] border-[#0d0d0d] shadow-[3px_3px_0px_#0d0d0d] hover:-translate-y-0.5 hover:brightness-105',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

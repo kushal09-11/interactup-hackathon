@@ -7,7 +7,7 @@
     font-family: var(--font-body);
     background-color: var(--bg-page);
     color: var(--text-primary);
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.28s ease, color 0.28s ease;
   }
 
   body {
@@ -15,13 +15,13 @@
     min-height: 100vh;
     background-color: var(--bg-page);
     color: var(--text-primary);
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
   }
 }
 
@@ -33,22 +33,52 @@
   font-family: var(--font-heading);
 }
 
-/* Glassmorphism & 3D Surface Utilities */
+.font-script {
+  font-family: var(--font-script);
+}
+
+.mit-script-mask {
+  -webkit-mask-image: linear-gradient(90deg, #000 var(--w, 100%), transparent calc(var(--w, 100%) + 6%));
+  mask-image: linear-gradient(90deg, #000 var(--w, 100%), transparent calc(var(--w, 100%) + 6%));
+}
+
+/* Molten Ink Editorial Surface */
 .glass-panel {
   background: var(--bg-glass);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid var(--border-strong);
   box-shadow: var(--card-shadow);
 }
 
 .neon-grid-bg {
-  background-image:
-    radial-gradient(circle at 15% 15%, var(--glow-violet), transparent 36%),
-    radial-gradient(circle at 85% 20%, var(--glow-cyan), transparent 38%),
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  background-color: var(--bg-page);
+  background-image: radial-gradient(rgba(13, 13, 13, 0.085) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+html.dark .neon-grid-bg {
+  background-color: var(--bg-page);
+  background-image: radial-gradient(rgba(246, 212, 0, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Stark editorial pill button from Molten Ink template */
+.mit-pill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  border: 1.5px solid var(--ink-border);
+  border-radius: 9999px;
+  padding: 6px 13px;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.18s ease;
+}
+
+.mit-pill:hover {
+  background-color: var(--accent-bg);
+  color: var(--accent-fg);
 }
 
 .perspective-1200 {
@@ -59,23 +89,66 @@
   transform-style: preserve-3d;
 }
 
-/* Custom slim scrollbar */
+/* Contrast safety for legacy neon text utilities on Molten Yellow background */
+html:not(.dark) main .text-cyan-400,
+html:not(.dark) main .text-cyan-300 {
+  color: #0e5a70;
+}
+
+html:not(.dark) main .text-violet-400,
+html:not(.dark) main .text-violet-300 {
+  color: #4c1d95;
+}
+
+html:not(.dark) main .text-emerald-400,
+html:not(.dark) main .text-emerald-300 {
+  color: #065f46;
+}
+
+html:not(.dark) main .text-amber-400,
+html:not(.dark) main .text-amber-300 {
+  color: #92400e;
+}
+
+html:not(.dark) main .text-rose-400,
+html:not(.dark) main .text-rose-300 {
+  color: #9f1239;
+}
+
+/* Keep dark-surface cards legible inside yellow theme */
+html:not(.dark) main .bg-slate-950\/80 .text-cyan-400,
+html:not(.dark) main .bg-slate-950\/75 .text-cyan-400,
+html:not(.dark) main .bg-slate-950\/70 .text-cyan-400,
+html:not(.dark) main .bg-slate-950\/70 .text-cyan-300,
+html:not(.dark) main .bg-slate-900\/80 .text-cyan-400,
+html:not(.dark) main .bg-slate-900 .text-cyan-400,
+html:not(.dark) main .bg-\[\#0d0d0d\] .text-cyan-400,
+html:not(.dark) main [data-on-dark] .text-cyan-400 {
+  color: #3fe0c5;
+}
+
+html:not(.dark) main [data-on-dark] .text-emerald-400 {
+  color: #9ff27a;
+}
+
+html:not(.dark) main [data-on-dark] .text-amber-400 {
+  color: #f6d400;
+}
+
+/* Custom slim ink scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--bg-page);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.3);
+  background: var(--ink-border);
   border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.55);
+  border: 2px solid var(--bg-page);
 }
 
 @media print {
@@ -84,7 +157,7 @@
   }
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #0d0d0d !important;
   }
 }
 

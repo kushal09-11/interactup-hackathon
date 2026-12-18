@@ -32,7 +32,7 @@ export function TeamLoginModal({ open, onClose }: { open: boolean; onClose: () =
               <span>Member Portal</span>
               <ArrowRight className="w-4 h-4 text-violet-400 group-hover:translate-x-0.5 transition-transform" />
             </div>
-            <p className="text-xs text-[var(--text-muted)] mt-1">/portal • Module 5 stub</p>
+            <p className="text-xs text-[var(--text-muted)] mt-1">/portal • Live preview</p>
           </Link>
           <Link
             to="/admin"
@@ -43,7 +43,7 @@ export function TeamLoginModal({ open, onClose }: { open: boolean; onClose: () =
               <span>Admin Console</span>
               <ShieldCheck className="w-4 h-4 text-cyan-400" />
             </div>
-            <p className="text-xs text-[var(--text-muted)] mt-1">/admin • Module 5 stub</p>
+            <p className="text-xs text-[var(--text-muted)] mt-1">/admin • Live preview</p>
           </Link>
         </div>
 
