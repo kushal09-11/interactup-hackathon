@@ -1,74 +1,123 @@
 :root {
-  --font-heading: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: 'Inter Tight', 'Space Grotesk', ui-sans-serif, sans-serif;
-  --font-body: 'Inter Tight', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-script: 'Caveat', 'Segoe Script', 'Brush Script MT', cursive;
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif-accent: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-script: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Molten Ink Default Theme — Hot Yellow & Obsidian Ink */
-  --molten-yellow: #f6d400;
-  --molten-ink: #0d0d0d;
-  --molten-navy: #0a2bd8;
-  --molten-navy-deep: #050d26;
-  --molten-coral: #ff4b3a;
-  --molten-lime: #9ff27a;
-  --molten-orange: #ff6a1a;
-  --molten-lilac: #c9a7ff;
-  --molten-sky: #4aa3ff;
-  --molten-mint: #3fe0c5;
-  --molten-pink: #ff8fd0;
+  /* Light Mode — Warm White & Cobalt Editorial */
+  --bg-page: #FAF8F4;
+  --bg-surface: #F3F0EA;
+  --bg-elevated: #FFFFFF;
+  --bg-glass: rgba(250, 248, 244, 0.94);
+  --bg-subtle: rgba(18, 21, 28, 0.04);
 
-  --bg-page: #f6d400;
-  --bg-elevated: #fff7b8;
-  --bg-glass: rgba(255, 248, 196, 0.86);
-  --bg-subtle: rgba(13, 13, 13, 0.08);
-  --border-subtle: rgba(13, 13, 13, 0.22);
-  --border-strong: rgba(13, 13, 13, 0.88);
-  --ink-border: #0d0d0d;
-  --ink-shadow: #0d0d0d;
+  --text-primary: #12151C;
+  --text-secondary: #363E4D;
+  --text-muted: #586274;
 
-  --text-primary: #0d0d0d;
-  --text-secondary: #222220;
-  --text-muted: #45443a;
+  --accent-primary: #1D4ED8;
+  --accent-hover: #1E40AF;
+  --accent-soft: #EBF1FE;
 
-  --accent-bg: #0d0d0d;
-  --accent-fg: #f6d400;
+  --accent-blue: #1D4ED8;
+  --accent-blue-soft: #EBF1FE;
+  --accent-blue-border: rgba(29, 78, 216, 0.28);
 
-  --neon-violet: #4c1d95;
-  --neon-cyan: #0e7490;
-  --neon-emerald: #047857;
-  --neon-amber: #b45309;
-  --neon-rose: #be123c;
+  --accent-mint: #0F766E;
+  --accent-mint-soft: #E6F4F1;
+  --accent-mint-border: rgba(15, 118, 110, 0.25);
 
-  --glow-violet: rgba(255, 75, 58, 0.12);
-  --glow-cyan: rgba(10, 43, 216, 0.09);
-  --card-shadow: 6px 6px 0px rgba(13, 13, 13, 0.92);
+  --accent-lavender: #3730A3;
+  --accent-lavender-soft: #EEF2FF;
+  --accent-lavender-border: rgba(55, 48, 163, 0.22);
+
+  --accent-rose: #BE123C;
+  --accent-rose-soft: #FFF1F2;
+
+  --on-accent: #FFFFFF;
+  --logo-plate: #12151C;
+  --scrim: rgba(15, 19, 26, 0.56);
+
+  --border-hairline: rgba(18, 21, 28, 0.14);
+  --border-strong: rgba(18, 21, 28, 0.85);
+
+  --card-shadow: none;
+  --card-shadow-hover: none;
+
+  /* Compatibility aliases for existing app views (mapped cleanly to Cobalt & Warm White) */
+  --border-subtle: var(--border-hairline);
+  --ink-border: var(--border-hairline);
+  --ink-shadow: rgba(18, 21, 28, 0.08);
+  --accent-bg: var(--accent-primary);
+  --accent-fg: var(--on-accent);
+
+  --neon-violet: #3730A3;
+  --neon-cyan: #1D4ED8;
+  --neon-emerald: #0F766E;
+  --neon-amber: #1E40AF;
+  --neon-rose: #BE123C;
+
+  --glow-violet: rgba(55, 48, 163, 0.08);
+  --glow-cyan: rgba(29, 78, 216, 0.08);
 }
 
 html.dark {
-  /* Molten Ink Obsidian Theme — Deep Black & Hot Yellow */
-  --bg-page: #0d0d0d;
-  --bg-elevated: #171715;
-  --bg-glass: rgba(23, 23, 21, 0.88);
-  --bg-subtle: rgba(246, 212, 0, 0.1);
-  --border-subtle: rgba(246, 212, 0, 0.24);
-  --border-strong: rgba(246, 212, 0, 0.82);
-  --ink-border: #f6d400;
-  --ink-shadow: rgba(246, 212, 0, 0.85);
+  /* Dark Mode — Deep Obsidian-Navy & Luminous Cobalt */
+  --bg-page: #0F131A;
+  --bg-surface: #161B25;
+  --bg-elevated: #1D2432;
+  --bg-glass: rgba(22, 27, 37, 0.94);
+  --bg-subtle: rgba(242, 239, 233, 0.05);
 
-  --text-primary: #f6d400;
-  --text-secondary: #f1ecd0;
-  --text-muted: #b8b08a;
+  --text-primary: #F2EFE9;
+  --text-secondary: #C5CBD6;
+  --text-muted: #8C96A8;
 
-  --accent-bg: #f6d400;
-  --accent-fg: #0d0d0d;
+  --accent-primary: #6094FA;
+  --accent-hover: #7EAAFC;
+  --accent-soft: rgba(96, 148, 250, 0.14);
 
-  --neon-violet: #c9a7ff;
-  --neon-cyan: #3fe0c5;
-  --neon-emerald: #9ff27a;
-  --neon-amber: #f6d400;
-  --neon-rose: #ff8fd0;
+  --accent-blue: #6094FA;
+  --accent-blue-soft: rgba(96, 148, 250, 0.14);
+  --accent-blue-border: rgba(96, 148, 250, 0.34);
 
-  --glow-violet: rgba(246, 212, 0, 0.1);
-  --glow-cyan: rgba(63, 224, 197, 0.09);
-  --card-shadow: 6px 6px 0px rgba(246, 212, 0, 0.25);
+  --accent-mint: #34D399;
+  --accent-mint-soft: rgba(52, 211, 153, 0.12);
+  --accent-mint-border: rgba(52, 211, 153, 0.3);
+
+  --accent-lavender: #93B4FB;
+  --accent-lavender-soft: rgba(147, 180, 251, 0.14);
+  --accent-lavender-border: rgba(147, 180, 251, 0.3);
+
+  --accent-rose: #FB7185;
+  --accent-rose-soft: rgba(251, 113, 133, 0.14);
+
+  --on-accent: #0F131A;
+  --logo-plate: #1D2432;
+  --scrim: rgba(7, 10, 15, 0.72);
+
+  --border-hairline: rgba(242, 239, 233, 0.13);
+  --border-strong: rgba(242, 239, 233, 0.68);
+
+  --card-shadow: none;
+  --card-shadow-hover: none;
+
+  /* Compatibility aliases */
+  --border-subtle: var(--border-hairline);
+  --ink-border: var(--border-hairline);
+  --ink-shadow: rgba(0, 0, 0, 0.25);
+  --accent-bg: var(--accent-primary);
+  --accent-fg: var(--on-accent);
+
+  --neon-violet: #93B4FB;
+  --neon-cyan: #6094FA;
+  --neon-emerald: #34D399;
+  --neon-amber: #7EAAFC;
+  --neon-rose: #FB7185;
+
+  --glow-violet: rgba(147, 180, 251, 0.08);
+  --glow-cyan: rgba(96, 148, 250, 0.08);
 }

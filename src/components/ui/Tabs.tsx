@@ -1,3 +1,6 @@
+import { useId } from 'react';
+import { motion } from 'framer-motion';
+
 export interface TabOption<T extends string> {
   id: T;
   label: string;
@@ -15,10 +18,12 @@ export function Tabs<T extends string>({
   onChange: (id: T) => void;
   className?: string;
 }) {
+  const layoutGroupId = useId();
+
   return (
     <div
       role="tablist"
-      className={`inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] ${className}`}
+      className={`inline-flex flex-wrap items-center gap-6 border-b border-[var(--border-hairline)] ${className}`}
     >
       {tabs.map((tab) => {
         const isActive = tab.id === activeId;
@@ -29,21 +34,31 @@ export function Tabs<T extends string>({
             type="button"
             aria-selected={isActive}
             onClick={() => onChange(tab.id)}
-            className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer inline-flex items-center gap-2 ${
+            className={`relative pb-3 text-xs sm:text-sm font-medium tracking-tight transition-colors cursor-pointer inline-flex items-center gap-2 ${
               isActive
-                ? 'bg-gradient-to-r from-violet-600 to-cyan-500 text-white shadow-md'
-                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                ? 'text-[var(--accent-primary)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
             }`}
           >
             <span>{tab.label}</span>
             {tab.badge !== undefined && (
               <span
-                className={`px-1.5 py-0.5 rounded-md text-[10px] ${
-                  isActive ? 'bg-white/20 text-white' : 'bg-[var(--bg-glass)] text-[var(--text-muted)]'
+                className={`text-[12px] font-medium tabular-nums ${
+                  isActive
+                    ? 'text-[var(--accent-primary)]'
+                    : 'text-[var(--text-muted)]'
                 }`}
+                style={{ fontFamily: 'var(--font-body)' }}
               >
                 {tab.badge}
               </span>
+            )}
+            {isActive && (
+              <motion.span
+                layoutId={`tab-indicator-${layoutGroupId}`}
+                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                className="absolute left-0 right-0 -bottom-[1px] h-[2px] bg-[var(--accent-primary)]"
+              />
             )}
           </button>
         );

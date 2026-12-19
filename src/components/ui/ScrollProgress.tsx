@@ -15,13 +15,10 @@ export function ScrollProgress() {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 right-0 h-[3px] z-[90] bg-transparent pointer-events-none no-print">
+    <div className="fixed top-0 left-0 right-0 h-[2px] z-[90] bg-transparent pointer-events-none no-print">
       <div
-        className="h-full transition-[width] duration-75"
-        style={{
-          width: `${progress}%`,
-          background: 'linear-gradient(90deg, #0d0d0d, #ff4b3a, #0a2bd8, #f6d400)',
-        }}
+        className="h-full bg-[var(--accent-primary)] transition-[width] duration-75"
+        style={{ width: `${progress}%` }}
       />
     </div>
   );

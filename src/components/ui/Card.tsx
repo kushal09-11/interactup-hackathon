@@ -14,8 +14,8 @@ export function Card({
   return (
     <div
       onClick={onClick}
-      className={`glass-panel rounded-2xl p-5 sm:p-6 transition-all duration-200 ${
-        hover ? 'hover:-translate-y-1 hover:shadow-[8px_8px_0px_var(--ink-shadow)]' : ''
+      className={`bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-xl p-5 sm:p-6 transition-colors duration-200 ${
+        hover ? 'hover:border-[var(--accent-primary)]/50' : ''
       } ${onClick ? 'cursor-pointer' : ''} ${className}`}
     >
       {children}

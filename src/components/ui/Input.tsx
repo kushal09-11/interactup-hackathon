@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -6,21 +6,36 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 }
 
 export function Input({ label, error, className = '', id, ...rest }: InputProps) {
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
+  const errorId = `${fieldId}-error`;
+
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={id} className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+        <label
+          htmlFor={fieldId}
+          className="block font-mono-label text-[var(--text-muted)]"
+        >
           {label}
         </label>
       )}
       <input
-        id={id}
-        className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-subtle)] border text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-violet-500/50 transition-all ${
-          error ? 'border-rose-500' : 'border-[var(--border-subtle)] focus:border-violet-400'
+        id={fieldId}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
+        className={`w-full px-0 py-2.5 rounded-none bg-transparent border-0 border-b text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none transition-colors ${
+          error
+            ? 'border-[var(--accent-rose)] focus:border-[var(--accent-rose)]'
+            : 'border-[var(--border-hairline)] focus:border-[var(--accent-primary)]'
         } ${className}`}
         {...rest}
       />
-      {error && <p className="text-xs text-rose-400">{error}</p>}
+      {error && (
+        <p id={errorId} role="alert" className="text-xs text-[var(--accent-rose)]">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
@@ -31,21 +46,36 @@ interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement
 }
 
 export function Textarea({ label, error, className = '', id, ...rest }: TextareaProps) {
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
+  const errorId = `${fieldId}-error`;
+
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={id} className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+        <label
+          htmlFor={fieldId}
+          className="block font-mono-label text-[var(--text-muted)]"
+        >
           {label}
         </label>
       )}
       <textarea
-        id={id}
-        className={`w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-subtle)] border text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-violet-500/50 transition-all ${
-          error ? 'border-rose-500' : 'border-[var(--border-subtle)] focus:border-violet-400'
+        id={fieldId}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
+        className={`w-full px-0 py-2.5 rounded-none bg-transparent border-0 border-b text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none transition-colors resize-y ${
+          error
+            ? 'border-[var(--accent-rose)] focus:border-[var(--accent-rose)]'
+            : 'border-[var(--border-hairline)] focus:border-[var(--accent-primary)]'
         } ${className}`}
         {...rest}
       />
-      {error && <p className="text-xs text-rose-400">{error}</p>}
+      {error && (
+        <p id={errorId} role="alert" className="text-xs text-[var(--accent-rose)]">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

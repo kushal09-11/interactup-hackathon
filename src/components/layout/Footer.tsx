@@ -5,23 +5,64 @@ import { EXTERNAL_LINKS } from '../../data/home';
 
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)]/70 backdrop-blur-md mt-20 no-print">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+    <footer className="mt-24 bg-[var(--bg-surface)] border-t border-[var(--border-hairline)] no-print">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Double-ruled 3-action editorial band */}
+        <div className="py-10 border-b border-[var(--border-hairline)] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-hairline)]">
+          <div className="py-4 md:py-0 md:pr-8 flex flex-col justify-between gap-3">
+            <span className="font-mono-label text-[var(--text-muted)]">01 / Practice</span>
+            <Link
+              to="/speak-booth"
+              className="group flex items-end justify-between gap-4 text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors"
+            >
+              <span className="text-xl font-bold tracking-tight">30s Speaker Booth</span>
+              <ArrowUpRight className="w-5 h-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </div>
+          <div className="py-4 md:py-0 md:px-8 flex flex-col justify-between gap-3">
+            <span className="font-mono-label text-[var(--text-muted)]">02 / Community</span>
+            <a
+              href={EXTERNAL_LINKS.whatsappCommunity}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-end justify-between gap-4 text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors"
+            >
+              <span className="text-xl font-bold tracking-tight">Join Official WhatsApp</span>
+              <ArrowUpRight className="w-5 h-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
+          <div className="py-4 md:py-0 md:pl-8 flex flex-col justify-between gap-3">
+            <span className="font-mono-label text-[var(--text-muted)]">03 / Partnerships</span>
+            <Link
+              to="/partner"
+              className="group flex items-end justify-between gap-4 text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors"
+            >
+              <span className="text-xl font-bold tracking-tight">Partner With Us</span>
+              <ArrowUpRight className="w-5 h-5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Monospace sitemap */}
+        <div className="py-12 grid grid-cols-1 md:grid-cols-12 gap-10">
           {/* Brand Column */}
           <div className="md:col-span-4 space-y-4">
             <Link to="/" className="inline-flex items-center gap-3">
               <img
                 src="/assets/images/logo.png"
                 alt="InteractUp Logo"
-                className="w-10 h-10 rounded-xl object-contain bg-slate-900/80 p-1 border border-white/10"
+                className="w-9 h-9 rounded-lg object-contain p-1 border border-[var(--border-hairline)]"
+                style={{ backgroundColor: 'var(--logo-plate)' }}
               />
               <div>
-                <span className="font-heading font-extrabold text-lg tracking-tight text-[var(--text-primary)]">
-                  INTERACT<span className="text-cyan-600 dark:text-cyan-400">UP</span>
+                <span className="font-heading font-extrabold text-base tracking-tight text-[var(--text-primary)]">
+                  INTERACT<span className="text-[var(--accent-primary)]">UP</span>
                 </span>
-                <p className="text-[11px] uppercase tracking-widest text-[var(--text-muted)]">
-                  Global Speaking &amp; Leadership Ecosystem
+                <p
+                  className="text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)]"
+                  style={{ fontFamily: 'var(--font-mono)' }}
+                >
+                  Global Speaking &amp; Leadership
                 </p>
               </div>
             </Link>
@@ -33,7 +74,7 @@ export function Footer() {
                 href={EXTERNAL_LINKS.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400 hover:border-cyan-400/50 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border-hairline)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
               >
                 <LinkedInIcon className="w-3.5 h-3.5" /> LinkedIn
               </a>
@@ -41,88 +82,97 @@ export function Footer() {
                 href={EXTERNAL_LINKS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-secondary)] hover:text-rose-500 dark:hover:text-rose-400 hover:border-rose-400/50 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[var(--border-hairline)] text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent-rose)] hover:border-[var(--accent-rose)] transition-colors"
               >
                 <InstagramIcon className="w-3.5 h-3.5" /> Instagram
-              </a>
-              <a
-                href={EXTERNAL_LINKS.whatsappCommunity}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/25 transition-colors"
-              >
-                <MessageCircle className="w-3.5 h-3.5" /> Join WhatsApp
               </a>
             </div>
           </div>
 
           {/* Skill Studio */}
           <div className="md:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">Skill Studio</h4>
-            <ul className="space-y-2 text-sm">
-              <li><Link to="/speak-booth" className="text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">30s Speaker Booth</Link></li>
-              <li><Link to="/streak-arena" className="text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Streak Arena</Link></li>
-              <li><Link to="/linkedin-builder" className="text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">LinkedIn Builder</Link></li>
-              <li><Link to="/find-your-circle" className="text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Find Your Circle</Link></li>
+            <h4 className="font-mono-label text-[var(--text-muted)]">Skill Studio</h4>
+            <ul className="space-y-2.5 text-sm">
+              <li><Link to="/speak-booth" className="editorial-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">30s Speaker Booth</Link></li>
+              <li><Link to="/streak-arena" className="editorial-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Streak Arena</Link></li>
+              <li><Link to="/linkedin-builder" className="editorial-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">LinkedIn Builder</Link></li>
+              <li><Link to="/find-your-circle" className="editorial-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Find Your Circle</Link></li>
             </ul>
           </div>
 
           {/* Community */}
           <div className="md:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">Community</h4>
-            <ul className="space-y-2 text-sm">
-              <li><Link to="/events" className="text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Events &amp; Showcases</Link></li>
-              <li><Link to="/gallery" className="text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Event Gallery</Link></li>
-              <li><Link to="/announcements" className="text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Announcements</Link></li>
-              <li><Link to="/committee" className="text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Core Committee</Link></li>
-              <li><Link to="/startup" className="text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Startup Launchpad</Link></li>
-              <li><Link to="/mind-nutrients" className="text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Mind Nutrients</Link></li>
+            <h4 className="font-mono-label text-[var(--text-muted)]">Community</h4>
+            <ul className="space-y-2.5 text-sm">
+              <li><Link to="/events" className="editorial-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Events &amp; Showcases</Link></li>
+              <li><Link to="/gallery" className="editorial-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Event Gallery</Link></li>
+              <li><Link to="/announcements" className="editorial-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Announcements</Link></li>
+              <li><Link to="/committee" className="editorial-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Core Committee</Link></li>
+              <li><Link to="/startup" className="editorial-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Startup Launchpad</Link></li>
+              <li><Link to="/mind-nutrients" className="editorial-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Mind Nutrients</Link></li>
             </ul>
           </div>
 
-          {/* Programs & Contact */}
+          {/* Programs */}
           <div className="md:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">Programs</h4>
-            <ul className="space-y-2 text-sm">
-              <li><Link to="/initiatives" className="text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">13 Initiatives</Link></li>
-              <li><Link to="/live-projects" className="text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Live Projects</Link></li>
-              <li><Link to="/colleges" className="text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">College Chapters</Link></li>
-              <li><Link to="/immersion" className="text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Delhi Immersion</Link></li>
-              <li><Link to="/impact" className="text-[var(--text-secondary)] hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Impact &amp; Brand</Link></li>
+            <h4 className="font-mono-label text-[var(--text-muted)]">Programs</h4>
+            <ul className="space-y-2.5 text-sm">
+              <li><Link to="/initiatives" className="editorial-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">13 Initiatives</Link></li>
+              <li><Link to="/live-projects" className="editorial-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Live Projects</Link></li>
+              <li><Link to="/colleges" className="editorial-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">College Chapters</Link></li>
+              <li><Link to="/immersion" className="editorial-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Delhi Immersion</Link></li>
+              <li><Link to="/impact" className="editorial-link text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">Impact &amp; Brand</Link></li>
             </ul>
           </div>
 
+          {/* Contact Desk */}
           <div className="md:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">Contact Desk</h4>
+            <h4 className="font-mono-label text-[var(--text-muted)]">Contact Desk</h4>
             <a
-              href={EXTERNAL_LINKS.linkedin}
+              href={EXTERNAL_LINKS.whatsappDirect}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors group"
+              className="flex items-center justify-between p-3.5 rounded-xl bg-[var(--accent-mint-soft)] border border-[var(--accent-mint-border)] hover:border-[var(--accent-mint)] transition-colors group"
             >
               <div>
-                <p className="text-xs font-bold text-emerald-700 dark:text-emerald-400">WhatsApp Desk</p>
-                <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">{EXTERNAL_LINKS.whatsappPhoneDisplay}</p>
+                <p className="text-xs font-semibold text-[var(--accent-mint)] flex items-center gap-1.5">
+                  <MessageCircle className="w-3.5 h-3.5" /> WhatsApp Desk
+                </p>
+                <p
+                  className="text-[11px] text-[var(--text-secondary)] mt-1"
+                  style={{ fontFamily: 'var(--font-mono)' }}
+                >
+                  {EXTERNAL_LINKS.whatsappPhoneDisplay}
+                </p>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <ArrowUpRight className="w-4 h-4 text-[var(--accent-mint)] shrink-0" />
             </a>
-            <ul className="space-y-2 text-xs">
-              <li><Link to="/faq" className="font-semibold text-[var(--text-muted)] hover:text-cyan-600 dark:hover:text-cyan-400">Speaking Guide &amp; FAQ →</Link></li>
-              <li><Link to="/portal" className="font-semibold text-[var(--text-muted)] hover:text-cyan-600 dark:hover:text-cyan-400">Member Portal →</Link></li>
+            <ul className="space-y-2 text-xs pt-1">
+              <li>
+                <Link to="/faq" className="editorial-link text-[var(--text-muted)] hover:text-[var(--accent-primary)]">
+                  Speaking Guide &amp; FAQ
+                </Link>
+              </li>
+              <li>
+                <Link to="/portal" className="editorial-link text-[var(--text-muted)] hover:text-[var(--accent-primary)]">
+                  Member Portal
+                </Link>
+              </li>
+              <li>
+                <Link to="/admin" className="editorial-link text-[var(--text-muted)] hover:text-[var(--accent-primary)]">
+                  Admin Console
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-[var(--border-subtle)] mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
-          <p>&copy; 2026 InteractUp Community. Built for students, professionals &amp; builders.</p>
-          <p>Client-side tools run privately in your browser.</p>
+        {/* Single clean copyright bar */}
+        <div className="border-t border-[var(--border-hairline)] py-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-label text-[var(--text-muted)]">
+          <span>&copy; 2026 InteractUp Community</span>
+          <span>Speaking &bull; Debate &bull; Live Projects &bull; Global Meets</span>
+          <span>Client-side tools run locally</span>
         </div>
-      </div>
-
-      <div className="border-t border-[#f6d400]/20 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f6d400]/70">
-        <span>&copy; 2026 InteractUp Community</span>
-        <span>Speaking &bull; Debate &bull; Live Projects &bull; Global Meets</span>
-        <span>Molten Ink 3D Edition</span>
       </div>
     </footer>
   );
