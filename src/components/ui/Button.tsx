@@ -33,26 +33,26 @@ export type ButtonProps = ButtonAsButton | ButtonAsLink | ButtonAsAnchor;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    'bg-gradient-to-r from-violet-600 via-purple-600 to-cyan-600 text-white shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 hover:brightness-110 border border-white/10',
+    'bg-[var(--accent-primary)] text-[var(--on-accent)] border border-[var(--accent-primary)] hover:bg-[var(--accent-hover)] hover:border-[var(--accent-hover)]',
   secondary:
-    'bg-emerald-500/15 text-emerald-800 border border-emerald-600/40 hover:bg-emerald-500/25 dark:text-emerald-300 dark:border-emerald-500/35',
+    'bg-[var(--accent-mint-soft)] text-[var(--accent-mint)] border border-[var(--accent-mint-border)] hover:bg-[var(--accent-mint)] hover:text-white dark:hover:text-[#0F131A]',
   outline:
-    'bg-transparent text-[var(--text-primary)] border-[1.5px] border-[var(--ink-border)] hover:bg-[var(--accent-bg)] hover:text-[var(--accent-fg)]',
+    'bg-transparent text-[var(--text-primary)] border border-[var(--border-hairline)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]',
   ghost:
-    'bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]',
+    'bg-transparent text-[var(--text-secondary)] border border-transparent hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]',
   neon:
-    'bg-[#ff4b3a] text-white border-[1.5px] border-[#0d0d0d] shadow-[3px_3px_0px_#0d0d0d] hover:-translate-y-0.5 hover:brightness-105',
+    'bg-[var(--accent-rose-soft)] text-[var(--accent-rose)] border border-[var(--accent-rose)]/35 hover:bg-[var(--accent-rose)] hover:text-white dark:hover:text-[#0F131A]',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'px-3.5 py-2 text-xs rounded-xl gap-1.5',
-  md: 'px-5 py-2.5 text-sm rounded-xl gap-2',
-  lg: 'px-6 py-3.5 text-sm sm:text-base rounded-2xl gap-2.5',
+  sm: 'px-3.5 py-2 text-xs rounded-lg gap-1.5',
+  md: 'px-5 py-2.5 text-sm rounded-lg gap-2',
+  lg: 'px-6 py-3.5 text-sm rounded-xl gap-2.5',
 };
 
 export function Button(props: ButtonProps) {
   const { variant = 'primary', size = 'md', className = '', children } = props;
-  const classes = `inline-flex items-center justify-center whitespace-nowrap font-semibold transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none cursor-pointer ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`;
+  const classes = `inline-flex items-center justify-center whitespace-nowrap font-medium tracking-tight transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)] disabled:opacity-50 disabled:pointer-events-none cursor-pointer ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`;
 
   if ('to' in props && props.to) {
     return (

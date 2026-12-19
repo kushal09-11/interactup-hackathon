@@ -10,13 +10,13 @@ interface VoiceOrbProps {
   status: OrbStatus;
 }
 
-const COLOR_READY = new THREE.Color('#8b5cf6');
-const COLOR_COUNTDOWN = new THREE.Color('#f59e0b');
-const COLOR_RECORD_CALM = new THREE.Color('#22d3ee');
-const COLOR_RECORD_LOUD = new THREE.Color('#34d399');
-const COLOR_PROCESSING = new THREE.Color('#38bdf8');
-const COLOR_COMPLETED = new THREE.Color('#34d399');
-const COLOR_ERROR = new THREE.Color('#fb7185');
+const COLOR_READY = new THREE.Color('#1D4ED8');
+const COLOR_COUNTDOWN = new THREE.Color('#3B82F6');
+const COLOR_RECORD_CALM = new THREE.Color('#6094FA');
+const COLOR_RECORD_LOUD = new THREE.Color('#0F766E');
+const COLOR_PROCESSING = new THREE.Color('#93C5FD');
+const COLOR_COMPLETED = new THREE.Color('#34D399');
+const COLOR_ERROR = new THREE.Color('#FB7185');
 
 function ReactiveOrbMesh({ audioLevelRef, status }: VoiceOrbProps) {
   const meshRef = useRef<THREE.Mesh>(null);
@@ -106,9 +106,9 @@ function ReactiveOrbMesh({ audioLevelRef, status }: VoiceOrbProps) {
       <mesh ref={meshRef}>
         <icosahedronGeometry args={[1.32, 3]} />
         <meshStandardMaterial
-          color="#8b5cf6"
-          emissive="#8b5cf6"
-          emissiveIntensity={0.65}
+          color="#1D4ED8"
+          emissive="#1D4ED8"
+          emissiveIntensity={0.62}
           roughness={0.22}
           metalness={0.75}
           wireframe={status === 'recording' || status === 'processing'}
@@ -116,11 +116,11 @@ function ReactiveOrbMesh({ audioLevelRef, status }: VoiceOrbProps) {
       </mesh>
       <mesh ref={ringRef} rotation={[Math.PI / 2.2, 0.2, 0]}>
         <torusGeometry args={[1.9, 0.018, 12, 96]} />
-        <meshBasicMaterial color={status === 'recording' ? '#22d3ee' : status === 'error' ? '#fb7185' : '#a78bfa'} transparent opacity={0.55} />
+        <meshBasicMaterial color={status === 'recording' ? '#6094FA' : status === 'error' ? '#FB7185' : '#93C5FD'} transparent opacity={0.58} />
       </mesh>
       <mesh ref={outerRingRef} rotation={[0.4, Math.PI / 3, 0]}>
         <torusGeometry args={[2.2, 0.01, 12, 96]} />
-        <meshBasicMaterial color={status === 'completed' ? '#34d399' : '#60a5fa'} transparent opacity={0.35} />
+        <meshBasicMaterial color={status === 'completed' ? '#34D399' : '#3B82F6'} transparent opacity={0.38} />
       </mesh>
     </group>
   );
@@ -130,9 +130,9 @@ export default function VoiceOrb3D({ audioLevelRef, status }: VoiceOrbProps) {
   return (
     <div className="w-full h-[250px] sm:h-[290px] relative">
       <Canvas camera={{ position: [0, 0, 4.9], fov: 42 }} dpr={[1, 1.5]}>
-        <ambientLight intensity={0.8} />
-        <pointLight position={[5, 5, 5]} intensity={2.4} color="#22d3ee" />
-        <pointLight position={[-5, -4, -3]} intensity={2.0} color="#8b5cf6" />
+        <ambientLight intensity={0.82} />
+        <pointLight position={[5, 5, 5]} intensity={2.4} color="#6094FA" />
+        <pointLight position={[-5, -4, -3]} intensity={1.8} color="#0F766E" />
         <ReactiveOrbMesh audioLevelRef={audioLevelRef} status={status} />
       </Canvas>
     </div>

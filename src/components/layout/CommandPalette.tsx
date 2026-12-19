@@ -97,20 +97,21 @@ export function CommandPalette({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={handleClose}
-            className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm"
+            className="fixed inset-0 backdrop-blur-[2px]"
+            style={{ backgroundColor: 'var(--scrim)' }}
           />
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-label="Quick search"
-            initial={{ opacity: 0, y: -12, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.97 }}
-            transition={{ duration: 0.18 }}
-            className="relative z-10 w-full max-w-2xl glass-panel rounded-2xl overflow-hidden shadow-2xl"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 w-full max-w-2xl bg-[var(--bg-elevated)] border border-[var(--border-hairline)] rounded-2xl shadow-2xl overflow-hidden"
           >
-            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border-subtle)]">
-              <Search className="w-5 h-5 text-cyan-500 shrink-0" />
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border-hairline)]">
+              <Search className="w-4 h-4 text-[var(--accent-primary)] shrink-0" />
               <input
                 autoFocus
                 type="text"
@@ -122,14 +123,14 @@ export function CommandPalette({
               <button
                 type="button"
                 onClick={handleClose}
-                className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer transition-colors"
                 aria-label="Close search"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="max-h-[58vh] overflow-y-auto p-2 space-y-1">
+            <div className="max-h-[58vh] overflow-y-auto divide-y divide-[var(--border-hairline)]">
               {filtered.length === 0 ? (
                 <div className="py-10 text-center text-sm text-[var(--text-muted)]">
                   No matches found for &ldquo;{query}&rdquo;.
@@ -140,27 +141,34 @@ export function CommandPalette({
                     key={item.id}
                     type="button"
                     onClick={() => handleSelect(item)}
-                    className="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-violet-500/15 transition-colors flex items-center justify-between gap-3 group cursor-pointer"
+                    className="w-full text-left px-4 py-3 hover:bg-[var(--accent-soft)] transition-colors flex items-center justify-between gap-3 group cursor-pointer"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <Sparkles className="w-3.5 h-3.5 text-violet-500 shrink-0" />
-                        <span className="text-sm font-semibold text-[var(--text-primary)] truncate">{item.title}</span>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--bg-subtle)] text-[var(--text-muted)] shrink-0">
+                        <Sparkles className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />
+                        <span className="text-sm font-medium text-[var(--text-primary)] truncate">
+                          {item.title}
+                        </span>
+                        <span
+                          className="text-[11px] text-[var(--text-muted)] shrink-0 font-medium"
+                          style={{ fontFamily: 'var(--font-mono)' }}
+                        >
                           {item.group}
                         </span>
                       </div>
-                      <p className="text-xs text-[var(--text-muted)] truncate mt-0.5 pl-5">{item.subtitle}</p>
+                      <p className="text-xs text-[var(--text-muted)] truncate mt-0.5 pl-5">
+                        {item.subtitle}
+                      </p>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-cyan-500 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                    <ArrowRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] shrink-0 transition-transform group-hover:translate-x-0.5" />
                   </button>
                 ))
               )}
             </div>
 
-            <div className="px-4 py-2.5 border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)]/60 flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+            <div className="px-4 py-2.5 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] flex items-center justify-between font-mono-label text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1.5">
-                <Command className="w-3.5 h-3.5" /> Quick jump across InteractUp
+                <Command className="w-3 h-3" /> Quick jump across InteractUp
               </span>
               <span>ESC to close</span>
             </div>

@@ -104,15 +104,15 @@ function GlobeCore({ accentColor }: { accentColor: string }) {
         <mesh>
           <sphereGeometry args={[1.58, 36, 36]} />
           <meshStandardMaterial
-            color="#0b132b"
-            emissive="#1e1b4b"
-            emissiveIntensity={0.6}
-            roughness={0.55}
-            metalness={0.35}
+            color="#0F131A"
+            emissive="#172554"
+            emissiveIntensity={0.65}
+            roughness={0.5}
+            metalness={0.38}
           />
         </mesh>
 
-        {/* Geodesic neon wireframe */}
+        {/* Geodesic Cobalt wireframe */}
         <mesh>
           <icosahedronGeometry args={[1.66, 3]} />
           <meshBasicMaterial color={colorObj} wireframe transparent opacity={0.28} />
@@ -122,13 +122,13 @@ function GlobeCore({ accentColor }: { accentColor: string }) {
         {nodes.map((node, i) => (
           <mesh key={i} position={node.pos}>
             <sphereGeometry args={[node.major ? 0.048 : 0.028, 12, 12]} />
-            <meshBasicMaterial color={node.major ? '#fde047' : accentColor} />
+            <meshBasicMaterial color={node.major ? '#DBEAFE' : accentColor} />
           </mesh>
         ))}
 
         {/* Signal Arcs radiating from Delhi NCR HQ */}
         {arcs.map((pts, idx) => (
-          <Line key={idx} points={pts} color={idx < 3 ? '#34d399' : accentColor} lineWidth={1.3} transparent opacity={0.7} />
+          <Line key={idx} points={pts} color={idx < 3 ? '#34D399' : '#93C5FD'} lineWidth={1.3} transparent opacity={0.72} />
         ))}
       </group>
 
@@ -139,19 +139,19 @@ function GlobeCore({ accentColor }: { accentColor: string }) {
       </mesh>
       <mesh ref={ringRef2} rotation={[Math.PI / 3.2, -0.5, 0.4]}>
         <torusGeometry args={[2.42, 0.008, 12, 100]} />
-        <meshBasicMaterial color="#8b5cf6" transparent opacity={0.38} />
+        <meshBasicMaterial color="#93C5FD" transparent opacity={0.38} />
       </mesh>
     </group>
   );
 }
 
-export default function HeroGlobe3D({ accentColor = '#22d3ee' }: { accentColor?: string }) {
+export default function HeroGlobe3D({ accentColor = '#6094FA' }: { accentColor?: string }) {
   return (
     <div className="w-full h-[320px] sm:h-[360px] relative select-none">
       <Canvas camera={{ position: [0, 0.15, 4.75], fov: 42 }} dpr={[1, 1.5]}>
         <ambientLight intensity={0.75} />
-        <pointLight position={[6, 6, 6]} intensity={2.4} color="#22d3ee" />
-        <pointLight position={[-6, -4, -5]} intensity={1.9} color="#8b5cf6" />
+        <pointLight position={[6, 6, 6]} intensity={2.4} color="#6094FA" />
+        <pointLight position={[-6, -4, -5]} intensity={1.7} color="#0F766E" />
         <Float speed={1.4} rotationIntensity={0.14} floatIntensity={0.25}>
           <GlobeCore accentColor={accentColor} />
         </Float>

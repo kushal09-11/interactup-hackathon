@@ -12,33 +12,37 @@ export function TeamLoginModal({ open, onClose }: { open: boolean; onClose: () =
       maxWidth="max-w-lg"
     >
       <div className="space-y-4">
-        <div className="p-4 rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] space-y-2">
-          <Badge tone="violet">Local Preview Mode</Badge>
+        <div className="p-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] space-y-2">
+          <Badge tone="cyan">Local Preview Mode</Badge>
           <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
             Explore the Member Portal and Admin Console using browser-local storage. No external accounts or passwords are required during preview.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 border border-[var(--border-hairline)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-hairline)]">
           <Link
             to="/portal"
             onClick={onClose}
-            className="p-4 rounded-xl border border-[var(--border-subtle)] hover:border-violet-400/60 bg-[var(--bg-subtle)]/50 transition-all group"
+            className="p-4 hover:bg-[var(--bg-surface)] transition-colors group"
           >
             <div className="flex items-center justify-between text-sm font-semibold text-[var(--text-primary)]">
-              <span className="inline-flex items-center gap-2"><UserCheck className="w-4 h-4 text-emerald-500" /> Member Portal</span>
-              <ArrowRight className="w-4 h-4 text-violet-500 group-hover:translate-x-0.5 transition-transform" />
+              <span className="inline-flex items-center gap-2">
+                <UserCheck className="w-4 h-4 text-[var(--accent-mint)]" /> Member Portal
+              </span>
+              <ArrowRight className="w-4 h-4 text-[var(--accent-primary)] group-hover:translate-x-0.5 transition-transform" />
             </div>
             <p className="text-xs text-[var(--text-muted)] mt-1">Career Vault, leaderboard &amp; peer feedback</p>
           </Link>
           <Link
             to="/admin"
             onClick={onClose}
-            className="p-4 rounded-xl border border-[var(--border-subtle)] hover:border-cyan-400/60 bg-[var(--bg-subtle)]/50 transition-all group"
+            className="p-4 hover:bg-[var(--bg-surface)] transition-colors group"
           >
             <div className="flex items-center justify-between text-sm font-semibold text-[var(--text-primary)]">
-              <span className="inline-flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-cyan-500" /> Admin Console</span>
-              <ArrowRight className="w-4 h-4 text-cyan-500 group-hover:translate-x-0.5 transition-transform" />
+              <span className="inline-flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[var(--accent-primary)]" /> Admin Console
+              </span>
+              <ArrowRight className="w-4 h-4 text-[var(--accent-primary)] group-hover:translate-x-0.5 transition-transform" />
             </div>
             <p className="text-xs text-[var(--text-muted)] mt-1">Inquiries, events &amp; announcements CRUD</p>
           </Link>
